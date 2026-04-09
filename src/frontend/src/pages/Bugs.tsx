@@ -957,84 +957,82 @@ export default function Bugs() {
         </div>
 
         {/* Shuriken filter trigger */}
-        <div className="relative">
-          <NinjaTooltip
-            content={filterOpen ? "Close filters" : "Open filter panel"}
-            side="top"
+        <NinjaTooltip
+          content={filterOpen ? "Close filters" : "Open filter panel"}
+          side="top"
+        >
+          <button
+            ref={filterAnchorRef}
+            type="button"
+            data-ocid="filter-trigger-btn"
+            onClick={() => setFilterOpen((v) => !v)}
+            aria-label="Toggle filters"
+            aria-expanded={filterOpen}
+            className={cn(
+              "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-200",
+              "hover:scale-110 hover:shadow-[0_0_14px_oklch(0.75_0.24_96/0.4)]",
+              filterOpen || hasFilters
+                ? "border-accent bg-accent/15 text-accent"
+                : "border-border/60 bg-muted/30 text-muted-foreground hover:border-accent/50 hover:text-accent",
+            )}
           >
-            <button
-              ref={filterAnchorRef}
-              type="button"
-              data-ocid="filter-trigger-btn"
-              onClick={() => setFilterOpen((v) => !v)}
-              aria-label="Toggle filters"
-              aria-expanded={filterOpen}
-              className={cn(
-                "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-200",
-                "hover:scale-110 hover:shadow-[0_0_14px_oklch(0.75_0.24_96/0.4)]",
-                filterOpen || hasFilters
-                  ? "border-accent bg-accent/15 text-accent"
-                  : "border-border/60 bg-muted/30 text-muted-foreground hover:border-accent/50 hover:text-accent",
-              )}
-            >
-              <ShurikenIcon className="h-4 w-4" />
-              {activeFilterCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-[9px] font-bold font-mono">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-          </NinjaTooltip>
+            <ShurikenIcon className="h-4 w-4" />
+            {activeFilterCount > 0 && (
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-[9px] font-bold font-mono">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+        </NinjaTooltip>
 
-          <StarFilterPanel
-            open={filterOpen}
-            onClose={() => setFilterOpen(false)}
-            anchorRef={filterAnchorRef}
-            onReset={resetFilters}
-            filters={[
-              {
-                key: "project",
-                label: "Project",
-                value: projectFilter,
-                onChange: setProjectFilter,
-                options: projects.map((p) => ({
-                  value: p.id.toString(),
-                  label: p.name,
-                })),
-              },
-              {
-                key: "status",
-                label: "Status",
-                value: statusFilter,
-                onChange: setStatusFilter,
-                options: (settings?.statusValues ?? []).map((s) => ({
-                  value: s,
-                  label: s,
-                })),
-              },
-              {
-                key: "priority",
-                label: "Priority",
-                value: priorityFilter,
-                onChange: setPriorityFilter,
-                options: (settings?.priorityValues ?? []).map((s) => ({
-                  value: s,
-                  label: s,
-                })),
-              },
-              {
-                key: "severity",
-                label: "Severity",
-                value: severityFilter,
-                onChange: setSeverityFilter,
-                options: (settings?.severityValues ?? []).map((s) => ({
-                  value: s,
-                  label: s,
-                })),
-              },
-            ]}
-          />
-        </div>
+        <StarFilterPanel
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          anchorRef={filterAnchorRef}
+          onReset={resetFilters}
+          filters={[
+            {
+              key: "project",
+              label: "Project",
+              value: projectFilter,
+              onChange: setProjectFilter,
+              options: projects.map((p) => ({
+                value: p.id.toString(),
+                label: p.name,
+              })),
+            },
+            {
+              key: "status",
+              label: "Status",
+              value: statusFilter,
+              onChange: setStatusFilter,
+              options: (settings?.statusValues ?? []).map((s) => ({
+                value: s,
+                label: s,
+              })),
+            },
+            {
+              key: "priority",
+              label: "Priority",
+              value: priorityFilter,
+              onChange: setPriorityFilter,
+              options: (settings?.priorityValues ?? []).map((s) => ({
+                value: s,
+                label: s,
+              })),
+            },
+            {
+              key: "severity",
+              label: "Severity",
+              value: severityFilter,
+              onChange: setSeverityFilter,
+              options: (settings?.severityValues ?? []).map((s) => ({
+                value: s,
+                label: s,
+              })),
+            },
+          ]}
+        />
 
         {/* Active filter clear chip */}
         {hasFilters && (

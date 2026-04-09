@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-bpDfIPdG.js";
-import { B as Button, L as Label, I as Input } from "./label-DEHy21oa.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BCDxZz3U.js";
-import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend-zuq5VwL-.js";
-import { P as Plus } from "./plus-D6Afxt2i.js";
-import { Z as Zap } from "./zap-Be_oTV7z.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-DLA8Vp5M.js";
+import { B as Button, L as Label, I as Input } from "./label-Dzn6Q0GI.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-B69hbT3P.js";
+import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend--DDtntSG.js";
+import { P as Plus } from "./plus-CmpxkKbZ.js";
+import { Z as Zap } from "./zap-BGoJaPcE.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *

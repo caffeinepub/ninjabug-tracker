@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, B as Bug, S as Skeleton, u as ue } from "./index-bpDfIPdG.js";
-import { X, B as Button, L as Label, I as Input } from "./label-DEHy21oa.js";
-import { B as Badge } from "./badge-dYd-12PU.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BCDxZz3U.js";
-import { f as useSettings, u as useProjects, g as useCustomColumns, h as useBugs, i as useFilterBugs, j as useSearchBugs, k as useDeleteBug, l as useCreateBug, m as useUpdateBug, n as useAddCustomColumn, o as useRemoveCustomColumn } from "./useBackend-zuq5VwL-.js";
-import { P as Plus } from "./plus-D6Afxt2i.js";
+import { c as createLucideIcon, r as reactExports, e as ReactDOM, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, B as Bug, S as Skeleton, u as ue } from "./index-DLA8Vp5M.js";
+import { X, B as Button, L as Label, I as Input } from "./label-Dzn6Q0GI.js";
+import { B as Badge } from "./badge-DzPyPyVM.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-B69hbT3P.js";
+import { f as useSettings, u as useProjects, g as useCustomColumns, h as useBugs, i as useFilterBugs, j as useSearchBugs, k as useDeleteBug, l as useCreateBug, m as useUpdateBug, n as useAddCustomColumn, o as useRemoveCustomColumn } from "./useBackend--DDtntSG.js";
+import { P as Plus } from "./plus-CmpxkKbZ.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -46,6 +46,29 @@ function StarFilterPanel({
   anchorRef
 }) {
   const panelRef = reactExports.useRef(null);
+  const [pos, setPos] = reactExports.useState(null);
+  reactExports.useEffect(() => {
+    if (!open || !anchorRef.current) return;
+    const rect = anchorRef.current.getBoundingClientRect();
+    setPos({
+      top: rect.bottom + 8,
+      left: rect.left + rect.width / 2
+    });
+  }, [open, anchorRef]);
+  reactExports.useEffect(() => {
+    if (!open) return;
+    const update = () => {
+      if (!anchorRef.current) return;
+      const rect = anchorRef.current.getBoundingClientRect();
+      setPos({ top: rect.bottom + 8, left: rect.left + rect.width / 2 });
+    };
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, anchorRef]);
   reactExports.useEffect(() => {
     if (!open) return;
     const handler = (e) => {
@@ -64,165 +87,171 @@ function StarFilterPanel({
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [open, onClose]);
-  if (!open) return null;
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-    "div",
-    {
-      ref: panelRef,
-      "data-ocid": "star-filter-panel",
-      "aria-label": "Filter panel",
-      className: cn(
-        "absolute z-50 pointer-events-auto",
-        /* Position above the table header row — anchor sets this via CSS var or we use top offset */
-        "-top-4 left-1/2 -translate-x-1/2 -translate-y-full",
-        "animate-ninja-pop"
-      ),
-      style: { width: 520, minHeight: 260 },
-      children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "div",
-          {
-            "aria-hidden": "true",
-            className: "absolute inset-0 pointer-events-none",
-            style: {
-              background: "radial-gradient(ellipse at 50% 60%, oklch(0.35 0.18 145 / 0.18) 0%, transparent 70%)",
-              clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)",
-              transform: "scale(1.15)",
-              top: -20,
-              left: 0,
-              right: 0,
-              bottom: 0
+  if (!open || !pos) return null;
+  return ReactDOM.createPortal(
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "div",
+      {
+        ref: panelRef,
+        "data-ocid": "star-filter-panel",
+        "aria-label": "Filter panel",
+        className: cn("pointer-events-auto animate-ninja-pop"),
+        style: {
+          position: "fixed",
+          top: pos.top,
+          left: pos.left,
+          transform: "translateX(-50%)",
+          width: 520,
+          minHeight: 260,
+          zIndex: 9999
+        },
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              "aria-hidden": "true",
+              className: "absolute inset-0 pointer-events-none",
+              style: {
+                background: "radial-gradient(ellipse at 50% 60%, oklch(0.35 0.18 145 / 0.18) 0%, transparent 70%)",
+                clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)",
+                transform: "scale(1.15)",
+                top: -20,
+                left: 0,
+                right: 0,
+                bottom: 0
+              }
             }
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "div",
-          {
-            className: cn(
-              "relative rounded-2xl border bg-card",
-              "border-accent/30 shadow-[0_0_40px_oklch(0.75_0.24_96/0.25),0_0_0_1px_oklch(0.75_0.24_96/0.08)]",
-              "p-5"
-            ),
-            style: {
-              background: "linear-gradient(135deg, oklch(0.15 0.02 145 / 0.97) 0%, oklch(0.13 0.008 260 / 0.97) 100%)"
-            },
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(
-                "div",
-                {
-                  "aria-hidden": "true",
-                  className: "absolute -top-3 -right-3 w-6 h-6 opacity-70",
-                  style: {
-                    background: "oklch(var(--accent))",
-                    clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"
-                  }
-                }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: cn(
+                "relative rounded-2xl border bg-card",
+                "border-accent/30 shadow-[0_0_40px_oklch(0.75_0.24_96/0.25),0_0_0_1px_oklch(0.75_0.24_96/0.08)]",
+                "p-5"
               ),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-4", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "span",
-                    {
-                      "aria-hidden": "true",
-                      className: "inline-block w-4 h-4",
-                      style: {
-                        background: "oklch(var(--accent))",
-                        clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"
-                      }
-                    }
-                  ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-sm font-bold text-accent tracking-widest uppercase", children: "Filter Targets" })
-                ] }),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(NinjaTooltip, { content: "Clear all filters", side: "top", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "button",
-                    {
-                      type: "button",
-                      "data-ocid": "filter-reset-btn",
-                      onClick: onReset,
-                      className: cn(
-                        "text-xs font-mono text-muted-foreground px-2 py-1 rounded",
-                        "hover:text-accent hover:bg-accent/10 transition-all hover:scale-105"
-                      ),
-                      children: "Reset"
-                    }
-                  ) }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(NinjaTooltip, { content: "Close panel", side: "top", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    "button",
-                    {
-                      type: "button",
-                      "data-ocid": "filter-close-btn",
-                      onClick: onClose,
-                      className: cn(
-                        "flex h-6 w-6 items-center justify-center rounded",
-                        "hover:bg-accent/20 hover:text-accent transition-all hover:scale-110",
-                        "text-muted-foreground"
-                      ),
-                      "aria-label": "Close filter panel",
-                      children: /* @__PURE__ */ jsxRuntimeExports.jsx(X, { className: "h-3.5 w-3.5" })
-                    }
-                  ) })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 gap-3", children: filters.map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1", children: [
+              style: {
+                background: "linear-gradient(135deg, oklch(0.15 0.02 145 / 0.97) 0%, oklch(0.13 0.008 260 / 0.97) 100%)"
+              },
+              children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "label",
+                  "div",
                   {
-                    htmlFor: `filter-${f.key}`,
-                    className: "text-[10px] font-mono font-bold text-accent/70 uppercase tracking-widest",
-                    children: f.label
+                    "aria-hidden": "true",
+                    className: "absolute -top-3 -right-3 w-6 h-6 opacity-70",
+                    style: {
+                      background: "oklch(var(--accent))",
+                      clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"
+                    }
                   }
                 ),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  "select",
-                  {
-                    id: `filter-${f.key}`,
-                    "data-ocid": `filter-${f.key}`,
-                    value: f.value,
-                    onChange: (e) => f.onChange(e.target.value),
-                    className: cn(
-                      "w-full rounded-lg border bg-muted/50 px-3 py-1.5",
-                      "text-xs text-foreground font-mono",
-                      "border-border/60 focus:border-accent focus:ring-0",
-                      "transition-all duration-150 hover:border-accent/50",
-                      "appearance-none cursor-pointer"
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-4", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "span",
+                      {
+                        "aria-hidden": "true",
+                        className: "inline-block w-4 h-4",
+                        style: {
+                          background: "oklch(var(--accent))",
+                          clipPath: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"
+                        }
+                      }
                     ),
-                    style: {
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='oklch(0.75 0.24 96)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
-                      backgroundRepeat: "no-repeat",
-                      backgroundPosition: "right 8px center",
-                      paddingRight: "28px"
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-sm font-bold text-accent tracking-widest uppercase", children: "Filter Targets" })
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(NinjaTooltip, { content: "Clear all filters", side: "top", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "button",
+                      {
+                        type: "button",
+                        "data-ocid": "filter-reset-btn",
+                        onClick: onReset,
+                        className: cn(
+                          "text-xs font-mono text-muted-foreground px-2 py-1 rounded",
+                          "hover:text-accent hover:bg-accent/10 transition-all hover:scale-105"
+                        ),
+                        children: "Reset"
+                      }
+                    ) }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(NinjaTooltip, { content: "Close panel", side: "top", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "button",
+                      {
+                        type: "button",
+                        "data-ocid": "filter-close-btn",
+                        onClick: onClose,
+                        className: cn(
+                          "flex h-6 w-6 items-center justify-center rounded",
+                          "hover:bg-accent/20 hover:text-accent transition-all hover:scale-110",
+                          "text-muted-foreground"
+                        ),
+                        "aria-label": "Close filter panel",
+                        children: /* @__PURE__ */ jsxRuntimeExports.jsx(X, { className: "h-3.5 w-3.5" })
+                      }
+                    ) })
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 gap-3", children: filters.map((f) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "label",
+                    {
+                      htmlFor: `filter-${f.key}`,
+                      className: "text-[10px] font-mono font-bold text-accent/70 uppercase tracking-widest",
+                      children: f.label
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                    "select",
+                    {
+                      id: `filter-${f.key}`,
+                      "data-ocid": `filter-${f.key}`,
+                      value: f.value,
+                      onChange: (e) => f.onChange(e.target.value),
+                      className: cn(
+                        "w-full rounded-lg border bg-muted/50 px-3 py-1.5",
+                        "text-xs text-foreground font-mono",
+                        "border-border/60 focus:border-accent focus:ring-0",
+                        "transition-all duration-150 hover:border-accent/50",
+                        "appearance-none cursor-pointer"
+                      ),
+                      style: {
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='oklch(0.75 0.24 96)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
+                        backgroundRepeat: "no-repeat",
+                        backgroundPosition: "right 8px center",
+                        paddingRight: "28px"
+                      },
+                      children: [
+                        /* @__PURE__ */ jsxRuntimeExports.jsxs("option", { value: "", children: [
+                          "All ",
+                          f.label
+                        ] }),
+                        f.options.map((opt) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: opt.value, children: opt.label }, opt.value))
+                      ]
+                    }
+                  )
+                ] }, f.key)) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 flex items-center gap-1.5 flex-wrap", children: filters.map(
+                  (f) => f.value ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                    "span",
+                    {
+                      className: "inline-flex items-center gap-1 rounded-full bg-accent/15 border border-accent/30 px-2 py-0.5 text-[10px] font-mono text-accent",
+                      children: [
+                        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent" }),
+                        f.label,
+                        ": ",
+                        f.value
+                      ]
                     },
-                    children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsxs("option", { value: "", children: [
-                        "All ",
-                        f.label
-                      ] }),
-                      f.options.map((opt) => /* @__PURE__ */ jsxRuntimeExports.jsx("option", { value: opt.value, children: opt.label }, opt.value))
-                    ]
-                  }
-                )
-              ] }, f.key)) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-3 flex items-center gap-1.5", children: filters.map(
-                (f) => f.value ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  "span",
-                  {
-                    className: "inline-flex items-center gap-1 rounded-full bg-accent/15 border border-accent/30 px-2 py-0.5 text-[10px] font-mono text-accent",
-                    children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-accent" }),
-                      f.label,
-                      ": ",
-                      f.value
-                    ]
-                  },
-                  f.key
-                ) : null
-              ) })
-            ]
-          }
-        )
-      ]
-    }
+                    f.key
+                  ) : null
+                ) })
+              ]
+            }
+          )
+        ]
+      }
+    ),
+    document.body
   );
 }
 function getErrorMessage(err, fallback = "Operation failed") {
@@ -1031,86 +1060,84 @@ function Bugs() {
           }
         )
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          NinjaTooltip,
-          {
-            content: filterOpen ? "Close filters" : "Open filter panel",
-            side: "top",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              "button",
-              {
-                ref: filterAnchorRef,
-                type: "button",
-                "data-ocid": "filter-trigger-btn",
-                onClick: () => setFilterOpen((v) => !v),
-                "aria-label": "Toggle filters",
-                "aria-expanded": filterOpen,
-                className: cn(
-                  "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-200",
-                  "hover:scale-110 hover:shadow-[0_0_14px_oklch(0.75_0.24_96/0.4)]",
-                  filterOpen || hasFilters ? "border-accent bg-accent/15 text-accent" : "border-border/60 bg-muted/30 text-muted-foreground hover:border-accent/50 hover:text-accent"
-                ),
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(ShurikenIcon, { className: "h-4 w-4" }),
-                  activeFilterCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-[9px] font-bold font-mono", children: activeFilterCount })
-                ]
-              }
-            )
-          }
-        ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          StarFilterPanel,
-          {
-            open: filterOpen,
-            onClose: () => setFilterOpen(false),
-            anchorRef: filterAnchorRef,
-            onReset: resetFilters,
-            filters: [
-              {
-                key: "project",
-                label: "Project",
-                value: projectFilter,
-                onChange: setProjectFilter,
-                options: projects.map((p) => ({
-                  value: p.id.toString(),
-                  label: p.name
-                }))
-              },
-              {
-                key: "status",
-                label: "Status",
-                value: statusFilter,
-                onChange: setStatusFilter,
-                options: ((settings == null ? void 0 : settings.statusValues) ?? []).map((s) => ({
-                  value: s,
-                  label: s
-                }))
-              },
-              {
-                key: "priority",
-                label: "Priority",
-                value: priorityFilter,
-                onChange: setPriorityFilter,
-                options: ((settings == null ? void 0 : settings.priorityValues) ?? []).map((s) => ({
-                  value: s,
-                  label: s
-                }))
-              },
-              {
-                key: "severity",
-                label: "Severity",
-                value: severityFilter,
-                onChange: setSeverityFilter,
-                options: ((settings == null ? void 0 : settings.severityValues) ?? []).map((s) => ({
-                  value: s,
-                  label: s
-                }))
-              }
-            ]
-          }
-        )
-      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        NinjaTooltip,
+        {
+          content: filterOpen ? "Close filters" : "Open filter panel",
+          side: "top",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              ref: filterAnchorRef,
+              type: "button",
+              "data-ocid": "filter-trigger-btn",
+              onClick: () => setFilterOpen((v) => !v),
+              "aria-label": "Toggle filters",
+              "aria-expanded": filterOpen,
+              className: cn(
+                "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-all duration-200",
+                "hover:scale-110 hover:shadow-[0_0_14px_oklch(0.75_0.24_96/0.4)]",
+                filterOpen || hasFilters ? "border-accent bg-accent/15 text-accent" : "border-border/60 bg-muted/30 text-muted-foreground hover:border-accent/50 hover:text-accent"
+              ),
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(ShurikenIcon, { className: "h-4 w-4" }),
+                activeFilterCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-[9px] font-bold font-mono", children: activeFilterCount })
+              ]
+            }
+          )
+        }
+      ),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        StarFilterPanel,
+        {
+          open: filterOpen,
+          onClose: () => setFilterOpen(false),
+          anchorRef: filterAnchorRef,
+          onReset: resetFilters,
+          filters: [
+            {
+              key: "project",
+              label: "Project",
+              value: projectFilter,
+              onChange: setProjectFilter,
+              options: projects.map((p) => ({
+                value: p.id.toString(),
+                label: p.name
+              }))
+            },
+            {
+              key: "status",
+              label: "Status",
+              value: statusFilter,
+              onChange: setStatusFilter,
+              options: ((settings == null ? void 0 : settings.statusValues) ?? []).map((s) => ({
+                value: s,
+                label: s
+              }))
+            },
+            {
+              key: "priority",
+              label: "Priority",
+              value: priorityFilter,
+              onChange: setPriorityFilter,
+              options: ((settings == null ? void 0 : settings.priorityValues) ?? []).map((s) => ({
+                value: s,
+                label: s
+              }))
+            },
+            {
+              key: "severity",
+              label: "Severity",
+              value: severityFilter,
+              onChange: setSeverityFilter,
+              options: ((settings == null ? void 0 : settings.severityValues) ?? []).map((s) => ({
+                value: s,
+                label: s
+              }))
+            }
+          ]
+        }
+      ),
       hasFilters && /* @__PURE__ */ jsxRuntimeExports.jsxs(
         "button",
         {

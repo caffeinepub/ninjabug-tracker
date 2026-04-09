@@ -2,7 +2,8 @@ import { NinjaTooltip } from "@/components/ui/NinjaTooltip";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 import type React from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import ReactDOM from "react-dom";
 
 interface FilterOption {
   label: string;
@@ -25,9 +26,9 @@ interface StarFilterPanelProps {
 }
 
 /**
- * Star-shaped filter panel. Positioned absolutely above the anchor element.
- * Uses clip-path to create a 5-point star silhouette with inner content area.
- * Does NOT shift surrounding layout.
+ * Star-shaped filter panel. Uses createPortal + getBoundingClientRect
+ * to render directly into document.body so it is never clipped by
+ * parent overflow:hidden. Positioned below the anchor button.
  */
 export function StarFilterPanel({
   open,
@@ -37,6 +38,33 @@ export function StarFilterPanel({
   anchorRef,
 }: StarFilterPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+
+  /* Compute position below the anchor button when opening */
+  useEffect(() => {
+    if (!open || !anchorRef.current) return;
+    const rect = anchorRef.current.getBoundingClientRect();
+    setPos({
+      top: rect.bottom + 8,
+      left: rect.left + rect.width / 2,
+    });
+  }, [open, anchorRef]);
+
+  /* Recompute on scroll / resize while open */
+  useEffect(() => {
+    if (!open) return;
+    const update = () => {
+      if (!anchorRef.current) return;
+      const rect = anchorRef.current.getBoundingClientRect();
+      setPos({ top: rect.bottom + 8, left: rect.left + rect.width / 2 });
+    };
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, anchorRef]);
 
   /* Close on outside click */
   useEffect(() => {
@@ -65,20 +93,23 @@ export function StarFilterPanel({
     return () => document.removeEventListener("keydown", handler);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !pos) return null;
 
-  return (
+  return ReactDOM.createPortal(
     <div
       ref={panelRef}
       data-ocid="star-filter-panel"
       aria-label="Filter panel"
-      className={cn(
-        "absolute z-50 pointer-events-auto",
-        /* Position above the table header row — anchor sets this via CSS var or we use top offset */
-        "-top-4 left-1/2 -translate-x-1/2 -translate-y-full",
-        "animate-ninja-pop",
-      )}
-      style={{ width: 520, minHeight: 260 }}
+      className={cn("pointer-events-auto animate-ninja-pop")}
+      style={{
+        position: "fixed",
+        top: pos.top,
+        left: pos.left,
+        transform: "translateX(-50%)",
+        width: 520,
+        minHeight: 260,
+        zIndex: 9999,
+      }}
     >
       {/* Star burst decoration behind the card */}
       <div
@@ -210,7 +241,7 @@ export function StarFilterPanel({
         </div>
 
         {/* Active filter indicator dots */}
-        <div className="mt-3 flex items-center gap-1.5">
+        <div className="mt-3 flex items-center gap-1.5 flex-wrap">
           {filters.map((f) =>
             f.value ? (
               <span
@@ -224,6 +255,7 @@ export function StarFilterPanel({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
