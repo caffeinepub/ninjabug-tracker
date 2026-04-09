@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-YS4MEcoR.js";
-import { B as Button, L as Label, I as Input } from "./label-BQ7Rt7Dd.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-D4ATejcI.js";
-import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend-BNgYk3Sz.js";
-import { P as Plus } from "./plus-Q_BsHxb9.js";
-import { Z as Zap } from "./zap-qww8nVuW.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-iha8eJ3t.js";
+import { B as Button, L as Label, I as Input } from "./label-D0WOSlj_.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BXBul1Or.js";
+import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend-DwhsVgf2.js";
+import { P as Plus } from "./plus-CiXPCBzx.js";
+import { Z as Zap } from "./zap-DZAU2Vvh.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -45,10 +45,7 @@ function ProjectCard({
     "div",
     {
       "data-ocid": "project-card",
-      className: cn(
-        "card-ninja group relative overflow-hidden p-0",
-        "animate-ninja-pop"
-      ),
+      className: cn("card-ninja group relative p-0", "animate-ninja-pop"),
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-0.5 w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-70 group-hover:opacity-100 transition-opacity" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-5", children: [
@@ -66,7 +63,7 @@ function ProjectCard({
                 }
               ),
               /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-display text-base text-foreground truncate tracking-widest uppercase font-bold", children: project.name }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-display text-base text-foreground truncate tracking-widest uppercase font-medium", children: project.name }),
                 /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground mt-0.5 font-mono", children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent/70", children: "#" }),
                   project.id.toString().padStart(4, "0")
@@ -286,7 +283,7 @@ function Projects() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 space-y-6", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl text-foreground font-display uppercase tracking-widest font-bold", children: "Projects" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-2xl text-foreground font-display uppercase tracking-widest font-medium", children: "Projects" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-sm text-muted-foreground mt-1 font-mono", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent/60", children: "▸" }),
           " ",
@@ -333,7 +330,7 @@ function Projects() {
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-16 w-16 items-center justify-center rounded-xl bg-accent/10 border border-accent/20", children: /* @__PURE__ */ jsxRuntimeExports.jsx(FolderKanban, { className: "h-8 w-8 text-accent/50" }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center space-y-1.5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-foreground/70 font-display uppercase tracking-widest text-sm font-semibold", children: "No Projects Yet" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-foreground/70 font-display uppercase tracking-widest text-sm font-medium", children: "No Projects Yet" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm font-mono", children: "Begin your first mission" })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(

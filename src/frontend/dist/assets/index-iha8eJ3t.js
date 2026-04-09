@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Dashboard-RIsdgvjA.js","assets/useBackend-BNgYk3Sz.js","assets/Projects-CLd9I-Cv.js","assets/label-BQ7Rt7Dd.js","assets/dialog-D4ATejcI.js","assets/plus-Q_BsHxb9.js","assets/zap-qww8nVuW.js","assets/Bugs-DzrppF-U.js","assets/badge-Dfs8EjSl.js","assets/Activity-CVFOQFtg.js","assets/Settings-BbjebgDc.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Dashboard-ONCbSUFC.js","assets/useBackend-DwhsVgf2.js","assets/Projects-bpA63MqZ.js","assets/label-D0WOSlj_.js","assets/dialog-BXBul1Or.js","assets/plus-CiXPCBzx.js","assets/zap-DZAU2Vvh.js","assets/Bugs-Bu6KsgJq.js","assets/badge-Cu38Nxl-.js","assets/Activity-C82ESKwe.js","assets/Settings-Ba1dz_89.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -34307,36 +34307,104 @@ function NinjaTooltip({
   className
 }) {
   const [visible, setVisible] = reactExports.useState(false);
-  const posClasses = {
-    top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
-    bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
-    left: "right-full top-1/2 -translate-y-1/2 mr-2",
-    right: "left-full top-1/2 -translate-y-1/2 ml-2"
+  const [pos, setPos] = reactExports.useState(null);
+  const triggerRef = reactExports.useRef(null);
+  const GAP = 8;
+  const computePos = reactExports.useCallback(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    switch (side) {
+      case "top":
+        setPos({
+          top: rect.top - GAP,
+          left: rect.left + rect.width / 2,
+          transformOrigin: "bottom center",
+          translateX: "-50%",
+          translateY: "-100%"
+        });
+        break;
+      case "bottom":
+        setPos({
+          top: rect.bottom + GAP,
+          left: rect.left + rect.width / 2,
+          transformOrigin: "top center",
+          translateX: "-50%",
+          translateY: "0%"
+        });
+        break;
+      case "left":
+        setPos({
+          top: rect.top + rect.height / 2,
+          left: rect.left - GAP,
+          transformOrigin: "right center",
+          translateX: "-100%",
+          translateY: "-50%"
+        });
+        break;
+      case "right":
+        setPos({
+          top: rect.top + rect.height / 2,
+          left: rect.right + GAP,
+          transformOrigin: "left center",
+          translateX: "0%",
+          translateY: "-50%"
+        });
+        break;
+    }
+  }, [side]);
+  const handleMouseEnter = () => {
+    computePos();
+    setVisible(true);
   };
+  const handleMouseLeave = () => {
+    setVisible(false);
+  };
+  reactExports.useEffect(() => {
+    if (!visible) return;
+    const hide = () => setVisible(false);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+  }, [visible]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "span",
     {
+      ref: triggerRef,
       className: "relative inline-flex items-center",
-      onMouseEnter: () => setVisible(true),
-      onMouseLeave: () => setVisible(false),
+      onMouseEnter: handleMouseEnter,
+      onMouseLeave: handleMouseLeave,
       children: [
         children,
-        visible && /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "span",
-          {
-            role: "tooltip",
-            className: cn(
-              "absolute z-50 min-w-max px-3 py-1.5 rounded",
-              "bg-[oklch(0.08_0.05_160)] border border-accent/60",
-              "text-accent text-xs font-mono font-bold tracking-wider",
-              "shadow-[0_0_12px_oklch(0.75_0.24_96/0.4)]",
-              "animate-ninja-pop pointer-events-none whitespace-nowrap",
-              "before:content-['◆'] before:mr-1.5 before:text-accent/70",
-              posClasses[side],
-              className
-            ),
-            children: content
-          }
+        visible && pos && reactDomExports.createPortal(
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              role: "tooltip",
+              style: {
+                position: "fixed",
+                top: pos.top,
+                left: pos.left,
+                transform: `translate(${pos.translateX}, ${pos.translateY})`,
+                transformOrigin: pos.transformOrigin,
+                zIndex: 9999
+              },
+              className: cn(
+                "min-w-max px-3 py-1.5 rounded",
+                "bg-[oklch(0.08_0.05_160)] border border-accent/60",
+                "text-accent text-xs font-mono font-medium tracking-wider",
+                "shadow-[0_0_12px_oklch(0.75_0.24_96/0.4)]",
+                "animate-ninja-pop pointer-events-none whitespace-nowrap",
+                "before:content-['◆'] before:mr-1.5 before:text-accent/70",
+                className
+              ),
+              children: content
+            }
+          ),
+          document.body
         )
       ]
     }
@@ -34659,11 +34727,11 @@ function Layout({ children }) {
     /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "relative z-10 flex-1 overflow-y-auto", children })
   ] });
 }
-const DashboardPage = reactExports.lazy(() => __vitePreload(() => import("./Dashboard-RIsdgvjA.js"), true ? __vite__mapDeps([0,1]) : void 0));
-const ProjectsPage = reactExports.lazy(() => __vitePreload(() => import("./Projects-CLd9I-Cv.js"), true ? __vite__mapDeps([2,3,4,1,5,6]) : void 0));
-const BugsPage = reactExports.lazy(() => __vitePreload(() => import("./Bugs-DzrppF-U.js"), true ? __vite__mapDeps([7,3,8,4,1,5]) : void 0));
-const ActivityPage = reactExports.lazy(() => __vitePreload(() => import("./Activity-CVFOQFtg.js"), true ? __vite__mapDeps([9,1,8,3,6]) : void 0));
-const SettingsPage = reactExports.lazy(() => __vitePreload(() => import("./Settings-BbjebgDc.js"), true ? __vite__mapDeps([10,1,3,5]) : void 0));
+const DashboardPage = reactExports.lazy(() => __vitePreload(() => import("./Dashboard-ONCbSUFC.js"), true ? __vite__mapDeps([0,1]) : void 0));
+const ProjectsPage = reactExports.lazy(() => __vitePreload(() => import("./Projects-bpA63MqZ.js"), true ? __vite__mapDeps([2,3,4,1,5,6]) : void 0));
+const BugsPage = reactExports.lazy(() => __vitePreload(() => import("./Bugs-Bu6KsgJq.js"), true ? __vite__mapDeps([7,3,8,4,1,5]) : void 0));
+const ActivityPage = reactExports.lazy(() => __vitePreload(() => import("./Activity-C82ESKwe.js"), true ? __vite__mapDeps([9,1,8,3,6]) : void 0));
+const SettingsPage = reactExports.lazy(() => __vitePreload(() => import("./Settings-Ba1dz_89.js"), true ? __vite__mapDeps([10,1,3,5]) : void 0));
 function PageLoader() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-8 space-y-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-8 w-64" }),

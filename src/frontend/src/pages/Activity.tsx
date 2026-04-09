@@ -456,7 +456,7 @@ export default function Activity() {
       )}
 
       {/* Feed */}
-      <div className="rounded-xl border border-border bg-card overflow-hidden">
+      <div className="rounded-xl border border-border bg-card">
         {isLoading ? (
           <ActivitySkeleton />
         ) : filtered.length === 0 ? (

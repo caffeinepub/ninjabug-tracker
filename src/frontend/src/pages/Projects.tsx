@@ -36,10 +36,7 @@ function ProjectCard({
   return (
     <div
       data-ocid="project-card"
-      className={cn(
-        "card-ninja group relative overflow-hidden p-0",
-        "animate-ninja-pop",
-      )}
+      className={cn("card-ninja group relative p-0", "animate-ninja-pop")}
     >
       {/* Yellow top accent bar */}
       <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -58,7 +55,7 @@ function ProjectCard({
               <FolderKanban className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-base text-foreground truncate tracking-widest uppercase font-bold">
+              <p className="font-display text-base text-foreground truncate tracking-widest uppercase font-medium">
                 {project.name}
               </p>
               <p className="text-xs text-muted-foreground mt-0.5 font-mono">
@@ -312,7 +309,7 @@ export default function Projects() {
       {/* ── Page Header ────────────────────────────── */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl text-foreground font-display uppercase tracking-widest font-bold">
+          <h1 className="text-2xl text-foreground font-display uppercase tracking-widest font-medium">
             Projects
           </h1>
           <p className="text-sm text-muted-foreground mt-1 font-mono">
@@ -372,7 +369,7 @@ export default function Projects() {
             <FolderKanban className="h-8 w-8 text-accent/50" />
           </div>
           <div className="text-center space-y-1.5">
-            <p className="text-foreground/70 font-display uppercase tracking-widest text-sm font-semibold">
+            <p className="text-foreground/70 font-display uppercase tracking-widest text-sm font-medium">
               No Projects Yet
             </p>
             <p className="text-muted-foreground text-sm font-mono">

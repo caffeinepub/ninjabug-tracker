@@ -1,8 +1,8 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, d as cn, S as Skeleton, N as NinjaTooltip } from "./index-YS4MEcoR.js";
-import { p as useActivity, q as useActivityByProject, u as useProjects, A as ActionType } from "./useBackend-BNgYk3Sz.js";
-import { B as Badge } from "./badge-Dfs8EjSl.js";
-import { X, B as Button, L as Label, I as Input } from "./label-BQ7Rt7Dd.js";
-import { Z as Zap } from "./zap-qww8nVuW.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, d as cn, S as Skeleton, N as NinjaTooltip } from "./index-iha8eJ3t.js";
+import { p as useActivity, q as useActivityByProject, u as useProjects, A as ActionType } from "./useBackend-DwhsVgf2.js";
+import { B as Badge } from "./badge-Cu38Nxl-.js";
+import { X, B as Button, L as Label, I as Input } from "./label-D0WOSlj_.js";
+import { Z as Zap } from "./zap-DZAU2Vvh.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -404,7 +404,7 @@ function Activity() {
         )
       ] })
     ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-xl border border-border bg-card overflow-hidden", children: isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(ActivitySkeleton, {}) : filtered.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-xl border border-border bg-card", children: isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(ActivitySkeleton, {}) : filtered.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
       "div",
       {
         "data-ocid": "activity-empty-state",
