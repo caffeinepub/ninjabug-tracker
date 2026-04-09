@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-iha8eJ3t.js";
-import { B as Button, L as Label, I as Input } from "./label-D0WOSlj_.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BXBul1Or.js";
-import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend-DwhsVgf2.js";
-import { P as Plus } from "./plus-CiXPCBzx.js";
-import { Z as Zap } from "./zap-DZAU2Vvh.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-bpDfIPdG.js";
+import { B as Button, L as Label, I as Input } from "./label-DEHy21oa.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BCDxZz3U.js";
+import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend-zuq5VwL-.js";
+import { P as Plus } from "./plus-D6Afxt2i.js";
+import { Z as Zap } from "./zap-Be_oTV7z.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36,6 +36,14 @@ const __iconNode = [
   ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
 ];
 const Users = createLucideIcon("users", __iconNode);
+function getErrorMessage(err, fallback = "Operation failed") {
+  if (err instanceof Error) {
+    const match = err.message.match(/Reject text:\s*(.+)/i) ?? err.message.match(/Error: (.+)/i);
+    return match ? match[1].trim() : err.message || fallback;
+  }
+  if (typeof err === "string" && err.length > 0) return err;
+  return fallback;
+}
 function ProjectCard({
   project,
   onEdit,
@@ -160,8 +168,10 @@ function ProjectDialog({
         ue.success("Project created");
       }
       onClose();
-    } catch {
-      ue.error("Operation failed");
+    } catch (err) {
+      console.error(err);
+      const action = editProject ? "update" : "create";
+      ue.error(`Failed to ${action} project: ${getErrorMessage(err)}`);
     }
   };
   const isPending = createMutation.isPending || updateMutation.isPending;
@@ -272,8 +282,9 @@ function Projects() {
     try {
       await deleteMutation.mutateAsync(p.id);
       ue.success("Project deleted");
-    } catch {
-      ue.error("Delete failed");
+    } catch (err) {
+      console.error(err);
+      ue.error(`Failed to delete project: ${getErrorMessage(err)}`);
     }
   };
   const openNew = () => {

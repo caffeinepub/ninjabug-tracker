@@ -1,5 +1,17 @@
 import { StarFilterPanel } from "@/components/StarFilterPanel";
 import { NinjaTooltip } from "@/components/ui/NinjaTooltip";
+
+/** Extract a human-readable message from any thrown value. */
+function getErrorMessage(err: unknown, fallback = "Operation failed"): string {
+  if (err instanceof Error) {
+    const match =
+      err.message.match(/Reject text:\s*(.+)/i) ??
+      err.message.match(/Error: (.+)/i);
+    return match ? match[1].trim() : err.message || fallback;
+  }
+  if (typeof err === "string" && err.length > 0) return err;
+  return fallback;
+}
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -410,8 +422,9 @@ function BugDialog({
         toast.success("Bug filed");
       }
       onClose();
-    } catch {
-      toast.error("Operation failed");
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to save bug: ${getErrorMessage(err)}`);
     }
   };
 
@@ -651,8 +664,9 @@ function ManageColumnsDialog({
       await addMutation.mutateAsync({ name: name.trim(), dataType });
       toast.success(`Column "${name}" added`);
       setName("");
-    } catch {
-      toast.error("Failed to add column");
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to add column: ${getErrorMessage(err)}`);
     }
   };
 
@@ -661,8 +675,9 @@ function ManageColumnsDialog({
     try {
       await removeMutation.mutateAsync(col.name);
       toast.success(`Column "${col.name}" removed`);
-    } catch {
-      toast.error("Failed to remove");
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to remove column: ${getErrorMessage(err)}`);
     }
   };
 
@@ -846,8 +861,9 @@ export default function Bugs() {
     try {
       await deleteMutation.mutateAsync(b.id);
       toast.success("Bug deleted");
-    } catch {
-      toast.error("Delete failed");
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to delete bug: ${getErrorMessage(err)}`);
     } finally {
       setDeletingId(null);
     }

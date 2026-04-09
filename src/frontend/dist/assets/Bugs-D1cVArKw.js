@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, B as Bug, S as Skeleton, u as ue } from "./index-iha8eJ3t.js";
-import { X, B as Button, L as Label, I as Input } from "./label-D0WOSlj_.js";
-import { B as Badge } from "./badge-Cu38Nxl-.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BXBul1Or.js";
-import { f as useSettings, u as useProjects, g as useCustomColumns, h as useBugs, i as useFilterBugs, j as useSearchBugs, k as useDeleteBug, l as useCreateBug, m as useUpdateBug, n as useAddCustomColumn, o as useRemoveCustomColumn } from "./useBackend-DwhsVgf2.js";
-import { P as Plus } from "./plus-CiXPCBzx.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, B as Bug, S as Skeleton, u as ue } from "./index-bpDfIPdG.js";
+import { X, B as Button, L as Label, I as Input } from "./label-DEHy21oa.js";
+import { B as Badge } from "./badge-dYd-12PU.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BCDxZz3U.js";
+import { f as useSettings, u as useProjects, g as useCustomColumns, h as useBugs, i as useFilterBugs, j as useSearchBugs, k as useDeleteBug, l as useCreateBug, m as useUpdateBug, n as useAddCustomColumn, o as useRemoveCustomColumn } from "./useBackend-zuq5VwL-.js";
+import { P as Plus } from "./plus-D6Afxt2i.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -224,6 +224,14 @@ function StarFilterPanel({
       ]
     }
   );
+}
+function getErrorMessage(err, fallback = "Operation failed") {
+  if (err instanceof Error) {
+    const match = err.message.match(/Reject text:\s*(.+)/i) ?? err.message.match(/Error: (.+)/i);
+    return match ? match[1].trim() : err.message || fallback;
+  }
+  if (typeof err === "string" && err.length > 0) return err;
+  return fallback;
 }
 const PRIORITY_COLORS = {
   Critical: { cls: "bg-destructive/20 text-destructive border-destructive/40" },
@@ -543,8 +551,9 @@ function BugDialog({
         ue.success("Bug filed");
       }
       onClose();
-    } catch {
-      ue.error("Operation failed");
+    } catch (err) {
+      console.error(err);
+      ue.error(`Failed to save bug: ${getErrorMessage(err)}`);
     }
   };
   const isPending = createMutation.isPending || updateMutation.isPending;
@@ -757,8 +766,9 @@ function ManageColumnsDialog({
       await addMutation.mutateAsync({ name: name.trim(), dataType });
       ue.success(`Column "${name}" added`);
       setName("");
-    } catch {
-      ue.error("Failed to add column");
+    } catch (err) {
+      console.error(err);
+      ue.error(`Failed to add column: ${getErrorMessage(err)}`);
     }
   };
   const handleRemove = async (col) => {
@@ -766,8 +776,9 @@ function ManageColumnsDialog({
     try {
       await removeMutation.mutateAsync(col.name);
       ue.success(`Column "${col.name}" removed`);
-    } catch {
-      ue.error("Failed to remove");
+    } catch (err) {
+      console.error(err);
+      ue.error(`Failed to remove column: ${getErrorMessage(err)}`);
     }
   };
   const selectCls = cn(
@@ -923,8 +934,9 @@ function Bugs() {
     try {
       await deleteMutation.mutateAsync(b.id);
       ue.success("Bug deleted");
-    } catch {
-      ue.error("Delete failed");
+    } catch (err) {
+      console.error(err);
+      ue.error(`Failed to delete bug: ${getErrorMessage(err)}`);
     } finally {
       setDeletingId(null);
     }

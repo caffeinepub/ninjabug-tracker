@@ -1,5 +1,18 @@
 import { NinjaTooltip } from "@/components/ui/NinjaTooltip";
 import { Button } from "@/components/ui/button";
+
+/** Extract a human-readable message from any thrown value. */
+function getErrorMessage(err: unknown, fallback = "Operation failed"): string {
+  if (err instanceof Error) {
+    // Canister rejections embed the reason after "Reject text:" or "Call was rejected"
+    const match =
+      err.message.match(/Reject text:\s*(.+)/i) ??
+      err.message.match(/Error: (.+)/i);
+    return match ? match[1].trim() : err.message || fallback;
+  }
+  if (typeof err === "string" && err.length > 0) return err;
+  return fallback;
+}
 import {
   Dialog,
   DialogContent,
@@ -180,8 +193,10 @@ function ProjectDialog({
         toast.success("Project created");
       }
       onClose();
-    } catch {
-      toast.error("Operation failed");
+    } catch (err) {
+      console.error(err);
+      const action = editProject ? "update" : "create";
+      toast.error(`Failed to ${action} project: ${getErrorMessage(err)}`);
     }
   };
 
@@ -294,8 +309,9 @@ export default function Projects() {
     try {
       await deleteMutation.mutateAsync(p.id);
       toast.success("Project deleted");
-    } catch {
-      toast.error("Delete failed");
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to delete project: ${getErrorMessage(err)}`);
     }
   };
 
