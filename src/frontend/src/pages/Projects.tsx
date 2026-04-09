@@ -31,7 +31,15 @@ import {
 } from "@/hooks/useBackend";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
-import { FolderKanban, Pencil, Plus, Trash2, Users, Zap } from "lucide-react";
+import {
+  FolderKanban,
+  Pencil,
+  Plus,
+  Trash2,
+  User,
+  Users,
+  Zap,
+} from "lucide-react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -139,6 +147,19 @@ function ProjectCard({
             <Users className="h-3.5 w-3.5 text-muted-foreground/30 shrink-0" />
             <span className="text-xs text-muted-foreground/40 italic">
               No assignees
+            </span>
+          </div>
+        )}
+
+        {/* Created By */}
+        {project.createdBy && (
+          <div className="mt-2 flex items-center gap-2">
+            <User className="h-3.5 w-3.5 text-muted-foreground/40 shrink-0" />
+            <span className="text-xs text-muted-foreground/50 font-mono">
+              Created by{" "}
+              <span className="text-muted-foreground/70">
+                {project.createdBy}
+              </span>
             </span>
           </div>
         )}
@@ -262,6 +283,21 @@ function ProjectDialog({
                 className="bg-input border-border h-10 font-body placeholder:text-muted-foreground/40"
               />
             </div>
+
+            {/* Created By — read-only, only shown when editing */}
+            {editProject?.createdBy && (
+              <div className="space-y-2">
+                <Label className="text-xs font-mono uppercase tracking-widest text-muted-foreground/50">
+                  Created By
+                </Label>
+                <div className="flex items-center gap-2 rounded-lg border border-border/40 bg-muted/30 px-3 h-10">
+                  <User className="h-3.5 w-3.5 text-muted-foreground/40 shrink-0" />
+                  <span className="text-sm font-mono text-muted-foreground/70">
+                    {editProject.createdBy}
+                  </span>
+                </div>
+              </div>
+            )}
 
             <DialogFooter className="pt-2 gap-2">
               <Button

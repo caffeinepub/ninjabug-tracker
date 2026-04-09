@@ -8,7 +8,9 @@ import BugsApi "mixins/bugs-api";
 import ActivityApi "mixins/activity-api";
 import SettingsApi "mixins/settings-api";
 import DashboardApi "mixins/dashboard-api";
+import Migration "migration";
 
+(with migration = Migration.run)
 actor {
   // --- State ---
   let projectState = ProjectLib.newState();

@@ -19,6 +19,7 @@ type Project =
  record {
    assignees: vec text;
    createdAt: Timestamp;
+   createdBy: text;
    id: ProjectId;
    name: text;
    updatedAt: Timestamp;
@@ -42,6 +43,7 @@ type ColumnDef =
 type BugId = nat;
 type Bug = 
  record {
+   assignedTo: text;
    createdAt: Timestamp;
    createdBy: text;
    customFields: vec CustomField;
@@ -77,7 +79,8 @@ type ActionType =
 service : {
   addCustomColumn: (name: text, dataType: text) -> ();
   createBug: (projectId: ProjectId, title: text, description: text, status:
-   text, priority: text, severity: text, imageUrl: opt text) -> (Bug);
+   text, priority: text, severity: text, imageUrl: opt text, assignedTo:
+   text) -> (Bug);
   createProject: (name: text, assignees: vec text) -> (Project);
   deleteBug: (id: BugId) -> (bool);
   deleteProject: (id: ProjectId) -> (bool);
@@ -101,7 +104,7 @@ service : {
   setDropdownValues: (key: DropdownKey, values: vec text) -> ();
   updateBug: (id: BugId, title: text, description: text, status: text,
    priority: text, severity: text, imageUrl: opt text, customFields:
-   vec CustomField) -> (opt Bug);
+   vec CustomField, assignedTo: text) -> (opt Bug);
   updateProject: (id: ProjectId, name: text, assignees: vec text) ->
    (opt Project);
 }

@@ -105,6 +105,7 @@ export interface Bug {
     id: BugId;
     status: string;
     title: string;
+    assignedTo: string;
     createdAt: Timestamp;
     createdBy: string;
     description: string;
@@ -132,6 +133,7 @@ export interface Project {
     id: ProjectId;
     name: string;
     createdAt: Timestamp;
+    createdBy: string;
     updatedAt: Timestamp;
     assignees: Array<string>;
 }
@@ -158,7 +160,7 @@ export enum DropdownKey {
 }
 export interface backendInterface {
     addCustomColumn(name: string, dataType: string): Promise<void>;
-    createBug(projectId: ProjectId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null): Promise<Bug>;
+    createBug(projectId: ProjectId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, assignedTo: string): Promise<Bug>;
     createProject(name: string, assignees: Array<string>): Promise<Project>;
     deleteBug(id: BugId): Promise<boolean>;
     deleteProject(id: ProjectId): Promise<boolean>;
@@ -177,7 +179,7 @@ export interface backendInterface {
     removeCustomColumn(name: string): Promise<void>;
     searchBugs(term: string): Promise<Array<Bug>>;
     setDropdownValues(key: DropdownKey, values: Array<string>): Promise<void>;
-    updateBug(id: BugId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, customFields: Array<CustomField>): Promise<Bug | null>;
+    updateBug(id: BugId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, customFields: Array<CustomField>, assignedTo: string): Promise<Bug | null>;
     updateProject(id: ProjectId, name: string, assignees: Array<string>): Promise<Project | null>;
 }
 import type { ActionType as _ActionType, ActivityEntry as _ActivityEntry, ActivityId as _ActivityId, Bug as _Bug, BugId as _BugId, CustomField as _CustomField, DropdownKey as _DropdownKey, Project as _Project, ProjectId as _ProjectId, Timestamp as _Timestamp } from "./declarations/backend.did.d.ts";
@@ -197,17 +199,17 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async createBug(arg0: ProjectId, arg1: string, arg2: string, arg3: string, arg4: string, arg5: string, arg6: string | null): Promise<Bug> {
+    async createBug(arg0: ProjectId, arg1: string, arg2: string, arg3: string, arg4: string, arg5: string, arg6: string | null, arg7: string): Promise<Bug> {
         if (this.processError) {
             try {
-                const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6));
+                const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
                 return from_candid_Bug_n2(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6));
+            const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
             return from_candid_Bug_n2(this._uploadFile, this._downloadFile, result);
         }
     }
@@ -463,17 +465,17 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async updateBug(arg0: BugId, arg1: string, arg2: string, arg3: string, arg4: string, arg5: string, arg6: string | null, arg7: Array<CustomField>): Promise<Bug | null> {
+    async updateBug(arg0: BugId, arg1: string, arg2: string, arg3: string, arg4: string, arg5: string, arg6: string | null, arg7: Array<CustomField>, arg8: string): Promise<Bug | null> {
         if (this.processError) {
             try {
-                const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
+                const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7, arg8);
                 return from_candid_opt_n7(this._uploadFile, this._downloadFile, result);
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
+            const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7, arg8);
             return from_candid_opt_n7(this._uploadFile, this._downloadFile, result);
         }
     }
@@ -550,6 +552,7 @@ function from_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint
     id: _BugId;
     status: string;
     title: string;
+    assignedTo: string;
     createdAt: _Timestamp;
     createdBy: string;
     description: string;
@@ -563,6 +566,7 @@ function from_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint
     id: BugId;
     status: string;
     title: string;
+    assignedTo: string;
     createdAt: Timestamp;
     createdBy: string;
     description: string;
@@ -577,6 +581,7 @@ function from_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint
         id: value.id,
         status: value.status,
         title: value.title,
+        assignedTo: value.assignedTo,
         createdAt: value.createdAt,
         createdBy: value.createdBy,
         description: value.description,

@@ -23,6 +23,7 @@ export interface Bug {
     id: BugId;
     status: string;
     title: string;
+    assignedTo: string;
     createdAt: Timestamp;
     createdBy: string;
     description: string;
@@ -50,6 +51,7 @@ export interface Project {
     id: ProjectId;
     name: string;
     createdAt: Timestamp;
+    createdBy: string;
     updatedAt: Timestamp;
     assignees: Array<string>;
 }
@@ -76,7 +78,7 @@ export enum DropdownKey {
 }
 export interface backendInterface {
     addCustomColumn(name: string, dataType: string): Promise<void>;
-    createBug(projectId: ProjectId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null): Promise<Bug>;
+    createBug(projectId: ProjectId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, assignedTo: string): Promise<Bug>;
     createProject(name: string, assignees: Array<string>): Promise<Project>;
     deleteBug(id: BugId): Promise<boolean>;
     deleteProject(id: ProjectId): Promise<boolean>;
@@ -95,6 +97,6 @@ export interface backendInterface {
     removeCustomColumn(name: string): Promise<void>;
     searchBugs(term: string): Promise<Array<Bug>>;
     setDropdownValues(key: DropdownKey, values: Array<string>): Promise<void>;
-    updateBug(id: BugId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, customFields: Array<CustomField>): Promise<Bug | null>;
+    updateBug(id: BugId, title: string, description: string, status: string, priority: string, severity: string, imageUrl: string | null, customFields: Array<CustomField>, assignedTo: string): Promise<Bug | null>;
     updateProject(id: ProjectId, name: string, assignees: Array<string>): Promise<Project | null>;
 }

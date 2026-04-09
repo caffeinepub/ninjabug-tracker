@@ -1,5 +1,5 @@
-import { c as createLucideIcon, a as commonjsGlobal, g as getDefaultExportFromCjs, r as reactExports, b as clsx, R as React, i as invariant, j as jsxRuntimeExports, S as Skeleton, N as NinjaTooltip, d as cn, B as Bug, F as FolderOpen, A as Activity } from "./index-DLA8Vp5M.js";
-import { u as useProjects, a as useDashboardStatusCounts, b as useDashboardRecentActivity, A as ActionType } from "./useBackend--DDtntSG.js";
+import { c as createLucideIcon, a as commonjsGlobal, g as getDefaultExportFromCjs, r as reactExports, b as clsx, R as React, i as invariant, j as jsxRuntimeExports, S as Skeleton, N as NinjaTooltip, d as cn, B as Bug, F as FolderOpen, A as Activity } from "./index-CyvuzFj7.js";
+import { u as useProjects, a as useDashboardStatusCounts, b as useDashboardRecentActivity, c as useDashboardBugs, A as ActionType } from "./useBackend-dV5OuPrx.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -20213,6 +20213,12 @@ const STATUS_COLORS = [
   "oklch(0.52 0.16 200)",
   "oklch(0.45 0.12 280)"
 ];
+const PRIORITY_COLORS_MAP = {
+  Critical: "oklch(0.60 0.24 25)",
+  High: "oklch(0.68 0.20 35)",
+  Medium: "oklch(0.84 0.22 90)",
+  Low: "oklch(0.65 0.18 145)"
+};
 function StatCard({
   label,
   value,
@@ -20307,7 +20313,7 @@ function ActivityRow({ entry }) {
     }) })
   ] });
 }
-function StatusTable({
+function StatusPivotTable({
   data,
   loading
 }) {
@@ -20315,14 +20321,14 @@ function StatusTable({
     return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-8 w-full" }, i)) });
   }
   if (data.length === 0) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm py-4 text-center", children: "No status data" });
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm py-4 text-center", children: "No data yet" });
   }
   const total = data.reduce((s2, c2) => s2 + Number(c2.count), 0);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-sm", "data-ocid": "dashboard-status-table", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-border/50", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left py-2 text-xs font-display text-muted-foreground uppercase tracking-widest", children: "Status" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-xs font-display text-muted-foreground uppercase tracking-widest", children: "Count" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-xs font-display text-muted-foreground uppercase tracking-widest", children: "%" })
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "Status" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "Count" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "%" })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("tbody", { children: [
       data.map((row, i) => {
@@ -20362,6 +20368,118 @@ function StatusTable({
     ] })
   ] });
 }
+function PriorityPivotTable({
+  data,
+  loading
+}) {
+  if (loading) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-8 w-full" }, i)) });
+  }
+  if (data.length === 0) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm py-4 text-center", children: "No data yet" });
+  }
+  const priorities = [...new Set(data.map((d2) => d2.priority))];
+  const statuses = [...new Set(data.map((d2) => d2.status))];
+  const byPriority = {};
+  for (const row of data) {
+    if (!byPriority[row.priority]) byPriority[row.priority] = {};
+    byPriority[row.priority][row.status] = (byPriority[row.priority][row.status] ?? 0) + row.count;
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "overflow-x-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "table",
+    {
+      className: "w-full text-sm",
+      "data-ocid": "dashboard-priority-pivot-table",
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-border/50", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest whitespace-nowrap", children: "Priority" }),
+          statuses.map((s2) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "th",
+            {
+              className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest whitespace-nowrap px-2",
+              children: s2
+            },
+            s2
+          )),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "Total" })
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: priorities.map((priority) => {
+          const row = byPriority[priority] ?? {};
+          const total = Object.values(row).reduce((s2, n2) => s2 + n2, 0);
+          const color2 = PRIORITY_COLORS_MAP[priority] ?? "oklch(0.72 0.12 240)";
+          return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "tr",
+            {
+              className: "border-b border-border/20 last:border-0 hover:bg-accent/5 transition-colors",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { className: "py-2 flex items-center gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "span",
+                    {
+                      className: "h-2 w-2 rounded-full shrink-0",
+                      style: { background: color2 }
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium text-foreground/90", children: priority })
+                ] }),
+                statuses.map((s2) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "td",
+                  {
+                    className: "text-right py-2 tabular-nums text-foreground/70 px-2",
+                    children: row[s2] ?? 0
+                  },
+                  s2
+                )),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "text-right py-2 tabular-nums font-display font-bold text-accent", children: total })
+              ]
+            },
+            priority
+          );
+        }) })
+      ]
+    }
+  ) });
+}
+function UserStatusPivotTable({
+  data,
+  loading,
+  openStatuses
+}) {
+  if (loading) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-2", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-8 w-full" }, i)) });
+  }
+  if (data.length === 0) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm py-4 text-center", children: "No assigned bugs yet" });
+  }
+  const openLabel = openStatuses.find((s2) => s2.toLowerCase().includes("open")) ?? "Open";
+  const inProgressLabel = openStatuses.find(
+    (s2) => s2.toLowerCase().includes("progress") || s2.toLowerCase().includes("in-progress")
+  ) ?? "In Progress";
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("table", { className: "w-full text-sm", "data-ocid": "dashboard-user-pivot-table", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("thead", { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("tr", { className: "border-b border-border/50", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-left py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "Assignee" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest text-accent/70", children: openLabel }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: inProgressLabel }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("th", { className: "text-right py-2 text-[10px] font-display text-muted-foreground uppercase tracking-widest", children: "Total" })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("tbody", { children: data.map((row) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "tr",
+      {
+        className: "border-b border-border/20 last:border-0 hover:bg-accent/5 transition-colors",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("td", { className: "py-2 font-mono text-foreground/80 flex items-center gap-1.5", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent/40 text-xs", children: "▸" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate max-w-[120px]", children: row.user })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "text-right py-2 tabular-nums font-bold text-accent", children: row.open }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "text-right py-2 tabular-nums text-foreground/70", children: row.inProgress }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "text-right py-2 tabular-nums font-display font-bold text-foreground", children: row.total })
+        ]
+      },
+      row.user
+    )) })
+  ] });
+}
 function EmptyState({ message }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
@@ -20385,13 +20503,54 @@ function Dashboard() {
   const activeProject = selectedId ?? ((_a = projects[0]) == null ? void 0 : _a.id) ?? null;
   const { data: statusCounts = [], isLoading: countsLoading } = useDashboardStatusCounts(activeProject);
   const { data: recentActivity = [], isLoading: actLoading } = useDashboardRecentActivity(activeProject);
+  const { data: allBugs = [], isLoading: bugsLoading } = useDashboardBugs(activeProject);
   const totalBugs = statusCounts.reduce((s2, c2) => s2 + Number(c2.count), 0);
   const chartData = statusCounts.map((c2) => ({
     name: c2.status,
     value: Number(c2.count)
   }));
+  const priorityPivotData = reactExports.useMemo(() => {
+    const map2 = {};
+    for (const bug of allBugs) {
+      if (!map2[bug.priority]) map2[bug.priority] = {};
+      map2[bug.priority][bug.status] = (map2[bug.priority][bug.status] ?? 0) + 1;
+    }
+    const rows = [];
+    for (const [priority, statuses] of Object.entries(map2)) {
+      for (const [status, count] of Object.entries(statuses)) {
+        rows.push({ priority, status, count });
+      }
+    }
+    return rows;
+  }, [allBugs]);
+  const allStatusNames = [...new Set(allBugs.map((b2) => b2.status))];
+  const openStatus = allStatusNames.find((s2) => s2.toLowerCase() === "open") ?? allStatusNames.find((s2) => s2.toLowerCase().includes("open")) ?? "Open";
+  const inProgressStatus = allStatusNames.find(
+    (s2) => s2.toLowerCase().includes("progress") || s2.toLowerCase().includes("in-progress") || s2.toLowerCase() === "in progress"
+  ) ?? "In Progress";
+  const userPivotData = reactExports.useMemo(() => {
+    var _a2;
+    const map2 = {};
+    for (const bug of allBugs) {
+      const assignee = (_a2 = bug.assignedTo) == null ? void 0 : _a2.trim();
+      if (!assignee) continue;
+      const isOpen = bug.status.toLowerCase() === openStatus.toLowerCase();
+      const isInProgress = bug.status.toLowerCase() === inProgressStatus.toLowerCase();
+      if (!isOpen && !isInProgress) continue;
+      if (!map2[assignee]) map2[assignee] = { open: 0, inProgress: 0 };
+      if (isOpen) map2[assignee].open += 1;
+      if (isInProgress) map2[assignee].inProgress += 1;
+    }
+    return Object.entries(map2).map(([user, counts]) => ({
+      user,
+      open: counts.open,
+      inProgress: counts.inProgress,
+      total: counts.open + counts.inProgress
+    })).sort((a2, b2) => b2.total - a2.total);
+  }, [allBugs, openStatus, inProgressStatus]);
   const hasProject = activeProject != null;
   const activeProjectName = ((_b = projects.find((p2) => p2.id === activeProject)) == null ? void 0 : _b.name) ?? "—";
+  const pivotLoading = bugsLoading;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 space-y-6 min-h-full", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
@@ -20519,7 +20678,38 @@ function Dashboard() {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent", children: "◆" }),
             " Status Breakdown"
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(StatusTable, { data: statusCounts, loading: countsLoading })
+          /* @__PURE__ */ jsxRuntimeExports.jsx(StatusPivotTable, { data: statusCounts, loading: countsLoading })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-2 gap-6", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "font-display text-sm font-bold text-muted-foreground uppercase tracking-widest mb-4 flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent", children: "◆" }),
+            " Priority × Status",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-auto text-[10px] font-mono text-muted-foreground/60 normal-case tracking-normal", children: "Bug count by priority and status" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            PriorityPivotTable,
+            {
+              data: priorityPivotData,
+              loading: pivotLoading
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "font-display text-sm font-bold text-muted-foreground uppercase tracking-widest mb-4 flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent", children: "◆" }),
+            " Assignee Workload",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-auto text-[10px] font-mono text-muted-foreground/60 normal-case tracking-normal", children: "Open & In Progress per user" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            UserStatusPivotTable,
+            {
+              data: userPivotData,
+              loading: pivotLoading,
+              openStatuses: allStatusNames
+            }
+          )
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-border bg-card p-5", children: [

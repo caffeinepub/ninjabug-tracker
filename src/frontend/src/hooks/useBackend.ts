@@ -141,6 +141,7 @@ export function useCreateBug() {
       priority: string;
       severity: string;
       imageUrl: string | null;
+      assignedTo: string;
     }) =>
       actor!.createBug(
         args.projectId,
@@ -150,6 +151,7 @@ export function useCreateBug() {
         args.priority,
         args.severity,
         args.imageUrl,
+        args.assignedTo,
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["bugs"] }),
   });
@@ -168,6 +170,7 @@ export function useUpdateBug() {
       severity: string;
       imageUrl: string | null;
       customFields: CustomField[];
+      assignedTo: string;
     }) =>
       actor!.updateBug(
         args.id,
@@ -178,6 +181,7 @@ export function useUpdateBug() {
         args.severity,
         args.imageUrl,
         args.customFields,
+        args.assignedTo,
       ),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["bugs"] });
@@ -236,6 +240,17 @@ export function useDashboardRecentActivity(projectId: ProjectId | null) {
       actor && projectId != null
         ? actor.getDashboardRecentActivity(projectId)
         : [],
+    enabled: !!actor && !isFetching && projectId != null,
+  });
+}
+
+/** Fetch all bugs for a project to drive client-side pivots */
+export function useDashboardBugs(projectId: ProjectId | null) {
+  const { actor, isFetching } = useBackendActor();
+  return useQuery<Bug[]>({
+    queryKey: ["dashboard-bugs", projectId?.toString()],
+    queryFn: () =>
+      actor && projectId != null ? actor.listBugs(projectId) : [],
     enabled: !!actor && !isFetching && projectId != null,
   });
 }

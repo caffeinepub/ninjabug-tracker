@@ -1,4 +1,4 @@
-// Version: 1.0.0
+// Version: 3.0.0
 type ActionType__3577242 = {#Created; #Deleted; #Updated};
 type ActivityEntry__497453047 =
   {
@@ -16,8 +16,10 @@ type ActivityId__326478791 = Nat;
 type ActivityId__633747817 = ActivityId__326478791;
 type BugId__221389738 = Nat;
 type BugId__368123691 = BugId__221389738;
+type BugId__542919039 = Nat;
 type Bug__929640461 =
   {
+    assignedTo : Text;
     createdAt : Timestamp__301639476;
     createdBy : Text;
     customFields : [CustomField__1064621352];
@@ -32,6 +34,7 @@ type Bug__929640461 =
     updatedAt : Timestamp__301639476
   };
 type CustomField__1064621352 = {columnName : Text; value : Text};
+type CustomField__637534041 = {columnName : Text; value : Text};
 type List__415060402<T> = List__790383201<T>;
 type List__790383201<T> =
   {
@@ -41,6 +44,34 @@ type List__790383201<T> =
   };
 type Nat__490723111 = Nat__920180692;
 type Nat__920180692 = Nat;
+type OldBugState__1013786903 =
+  {bugs : List__415060402<OldBug__14385354>; var nextId : Nat};
+type OldBug__14385354 =
+  {
+    createdAt : Timestamp__817121181;
+    createdBy : Text;
+    customFields : [CustomField__637534041];
+    description : Text;
+    id : BugId__542919039;
+    imageUrl : ?Text;
+    priority : Text;
+    projectId : ProjectId__116572771;
+    severity : Text;
+    status : Text;
+    title : Text;
+    updatedAt : Timestamp__817121181
+  };
+type OldProjectState__282110794 =
+  {var nextId : Nat; projects : List__415060402<OldProject__561176146>};
+type OldProject__561176146 =
+  {
+    assignees : [Text];
+    createdAt : Timestamp__817121181;
+    id : ProjectId__116572771;
+    name : Text;
+    updatedAt : Timestamp__817121181
+  };
+type ProjectId__116572771 = Nat;
 type ProjectId__288662799 = ProjectId__478417951;
 type ProjectId__478417951 = Nat;
 type ProjectId__661817938 = ProjectId__478417951;
@@ -48,6 +79,7 @@ type Project__614212307 =
   {
     assignees : [Text];
     createdAt : Timestamp__301639476;
+    createdBy : Text;
     id : ProjectId__661817938;
     name : Text;
     updatedAt : Timestamp__301639476
@@ -60,7 +92,14 @@ type Settings__831483091 =
     statusValues : [Text]
   };
 type Timestamp__301639476 = Int;
-actor {
+type Timestamp__817121181 = Int;
+actor ({
+  stable activityState :
+    {entries : List__415060402<ActivityEntry__497453047>; var nextId : Nat};
+  in bugState : OldBugState__1013786903;
+  in projectState : OldProjectState__282110794;
+  stable settingsState : {var settings : Settings__831483091}
+}, {
   stable activityState :
     {entries : List__415060402<ActivityEntry__497453047>; var nextId : Nat};
   stable bugState :
@@ -68,4 +107,4 @@ actor {
   stable projectState :
     {var nextId : Nat; projects : List__415060402<Project__614212307>};
   stable settingsState : {var settings : Settings__831483091}
-};
+}) ;

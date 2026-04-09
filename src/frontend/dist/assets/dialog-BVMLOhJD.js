@@ -1,12 +1,12 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, f as React, h as reactDomExports, e as ReactDOM, d as cn } from "./index-DLA8Vp5M.js";
-import { c as composeRefs, u as useComposedRefs, X } from "./label-Dzn6Q0GI.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, f as React, h as reactDomExports, e as ReactDOM, d as cn } from "./index-CyvuzFj7.js";
+import { c as composeRefs, u as useComposedRefs, X } from "./label-D0Pz7Sb6.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$1 = [
+const __iconNode$2 = [
   [
     "path",
     {
@@ -16,7 +16,21 @@ const __iconNode$1 = [
   ],
   ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
 ];
-const Pencil = createLucideIcon("pencil", __iconNode$1);
+const Pencil = createLucideIcon("pencil", __iconNode$2);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$1 = [
+  ["path", { d: "M3 6h18", key: "d0wm0j" }],
+  ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
+  ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
+  ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
+  ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
+];
+const Trash2 = createLucideIcon("trash-2", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -24,13 +38,10 @@ const Pencil = createLucideIcon("pencil", __iconNode$1);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode = [
-  ["path", { d: "M3 6h18", key: "d0wm0j" }],
-  ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
-  ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
-  ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
-  ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
+  ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
+  ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
 ];
-const Trash2 = createLucideIcon("trash-2", __iconNode);
+const User = createLucideIcon("user", __iconNode);
 function composeEventHandlers(originalEventHandler, ourEventHandler, { checkForDefaultPrevented = true } = {}) {
   return function handleEvent(event) {
     originalEventHandler == null ? void 0 : originalEventHandler(event);
@@ -2074,6 +2085,7 @@ export {
   Dialog as D,
   Pencil as P,
   Trash2 as T,
+  User as U,
   DialogContent as a,
   DialogHeader as b,
   DialogTitle as c,

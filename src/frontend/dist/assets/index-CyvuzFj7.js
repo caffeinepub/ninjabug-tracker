@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Dashboard-BjnSMqQ9.js","assets/useBackend--DDtntSG.js","assets/Projects-C9hz1_t3.js","assets/label-Dzn6Q0GI.js","assets/dialog-B69hbT3P.js","assets/plus-CmpxkKbZ.js","assets/zap-BGoJaPcE.js","assets/Bugs-BIA7oZeF.js","assets/badge-DzPyPyVM.js","assets/Activity-CGOY_ZcT.js","assets/Settings-Dzqoifx2.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Dashboard-DtHhgx4V.js","assets/useBackend-dV5OuPrx.js","assets/Projects-ap3N-BO4.js","assets/label-D0Pz7Sb6.js","assets/dialog-BVMLOhJD.js","assets/plus-Z6dFoYnh.js","assets/zap-DDMhYJjo.js","assets/Bugs-IU3hJTk3.js","assets/badge-DRktKGsj.js","assets/Activity-B9RKJLcb.js","assets/Settings-BO7uE3Sb.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -34727,11 +34727,11 @@ function Layout({ children }) {
     /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "relative z-10 flex-1 overflow-y-auto", children })
   ] });
 }
-const DashboardPage = reactExports.lazy(() => __vitePreload(() => import("./Dashboard-BjnSMqQ9.js"), true ? __vite__mapDeps([0,1]) : void 0));
-const ProjectsPage = reactExports.lazy(() => __vitePreload(() => import("./Projects-C9hz1_t3.js"), true ? __vite__mapDeps([2,3,4,1,5,6]) : void 0));
-const BugsPage = reactExports.lazy(() => __vitePreload(() => import("./Bugs-BIA7oZeF.js"), true ? __vite__mapDeps([7,3,8,4,1,5]) : void 0));
-const ActivityPage = reactExports.lazy(() => __vitePreload(() => import("./Activity-CGOY_ZcT.js"), true ? __vite__mapDeps([9,1,8,3,6]) : void 0));
-const SettingsPage = reactExports.lazy(() => __vitePreload(() => import("./Settings-Dzqoifx2.js"), true ? __vite__mapDeps([10,1,3,5]) : void 0));
+const DashboardPage = reactExports.lazy(() => __vitePreload(() => import("./Dashboard-DtHhgx4V.js"), true ? __vite__mapDeps([0,1]) : void 0));
+const ProjectsPage = reactExports.lazy(() => __vitePreload(() => import("./Projects-ap3N-BO4.js"), true ? __vite__mapDeps([2,3,4,1,5,6]) : void 0));
+const BugsPage = reactExports.lazy(() => __vitePreload(() => import("./Bugs-IU3hJTk3.js"), true ? __vite__mapDeps([7,3,8,4,1,5]) : void 0));
+const ActivityPage = reactExports.lazy(() => __vitePreload(() => import("./Activity-B9RKJLcb.js"), true ? __vite__mapDeps([9,1,8,3,6]) : void 0));
+const SettingsPage = reactExports.lazy(() => __vitePreload(() => import("./Settings-BO7uE3Sb.js"), true ? __vite__mapDeps([10,1,3,5]) : void 0));
 function PageLoader() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-8 space-y-4", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-8 w-64" }),

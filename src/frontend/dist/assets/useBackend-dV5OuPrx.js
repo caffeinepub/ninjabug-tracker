@@ -7,7 +7,7 @@ var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot
 var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
 var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
 var _client, _currentQuery, _currentQueryInitialState, _currentResult, _currentResultState, _currentResultOptions, _currentThenable, _selectError, _selectFn, _selectResult, _lastQueryWithDefinedData, _staleTimeoutId, _refetchIntervalId, _currentRefetchInterval, _trackedProps, _QueryObserver_instances, executeFetch_fn, updateStaleTimeout_fn, computeRefetchInterval_fn, updateRefetchInterval_fn, updateTimers_fn, clearStaleTimeout_fn, clearRefetchInterval_fn, updateQuery_fn, notify_fn, _a, _client2, _currentResult2, _currentMutation, _mutateOptions, _MutationObserver_instances, updateResult_fn, notify_fn2, _b;
-import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, k as utf8ToBytes, E as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, l as lookupResultToBuffer, m as RequestStatusResponseStatus, U as UnknownError, n as RequestStatusDoneNoReplyErrorCode, o as RejectError, p as CertifiedRejectErrorCode, q as UNREACHABLE_ERROR, I as InputError, s as InvalidReadStateRequestErrorCode, t as ReadRequestType, v as Principal, w as IDL, x as MissingCanisterIdErrorCode, H as HttpAgent, y as encode, Q as QueryResponseStatus, z as UncertifiedRejectErrorCode, D as isV3ResponseBody, G as isV2ResponseBody, J as UncertifiedRejectUpdateErrorCode, K as UnexpectedErrorCode, L as decode, O as Subscribable, V as pendingThenable, W as resolveEnabled, X as shallowEqualObjects, Y as resolveStaleTime, Z as noop, _ as environmentManager, $ as isValidTimeout, a0 as timeUntilStale, a1 as timeoutManager, a2 as focusManager, a3 as fetchState, a4 as replaceData, a5 as notifyManager, a6 as hashKey, a7 as getDefaultState, r as reactExports, a8 as shouldThrowError, a9 as useQueryClient, aa as useInternetIdentity, ab as createActorWithConfig, ac as Record, ad as Opt, ae as Vec, af as Variant, ag as Text, ah as Service, ai as Func, aj as Nat, ak as Int, al as Null, am as Bool } from "./index-DLA8Vp5M.js";
+import { P as ProtocolError, T as TimeoutWaitingForResponseErrorCode, k as utf8ToBytes, E as ExternalError, M as MissingRootKeyErrorCode, C as Certificate, l as lookupResultToBuffer, m as RequestStatusResponseStatus, U as UnknownError, n as RequestStatusDoneNoReplyErrorCode, o as RejectError, p as CertifiedRejectErrorCode, q as UNREACHABLE_ERROR, I as InputError, s as InvalidReadStateRequestErrorCode, t as ReadRequestType, v as Principal, w as IDL, x as MissingCanisterIdErrorCode, H as HttpAgent, y as encode, Q as QueryResponseStatus, z as UncertifiedRejectErrorCode, D as isV3ResponseBody, G as isV2ResponseBody, J as UncertifiedRejectUpdateErrorCode, K as UnexpectedErrorCode, L as decode, O as Subscribable, V as pendingThenable, W as resolveEnabled, X as shallowEqualObjects, Y as resolveStaleTime, Z as noop, _ as environmentManager, $ as isValidTimeout, a0 as timeUntilStale, a1 as timeoutManager, a2 as focusManager, a3 as fetchState, a4 as replaceData, a5 as notifyManager, a6 as hashKey, a7 as getDefaultState, r as reactExports, a8 as shouldThrowError, a9 as useQueryClient, aa as useInternetIdentity, ab as createActorWithConfig, ac as Record, ad as Opt, ae as Vec, af as Variant, ag as Text, ah as Service, ai as Func, aj as Nat, ak as Int, al as Null, am as Bool } from "./index-CyvuzFj7.js";
 const FIVE_MINUTES_IN_MSEC = 5 * 60 * 1e3;
 function defaultStrategy() {
   return chain(conditionalDelay(once(), 1e3), backoff(1e3, 1.2), timeout(FIVE_MINUTES_IN_MSEC));
@@ -1251,6 +1251,7 @@ const Bug = Record({
   "id": BugId,
   "status": Text,
   "title": Text,
+  "assignedTo": Text,
   "createdAt": Timestamp,
   "createdBy": Text,
   "description": Text,
@@ -1265,6 +1266,7 @@ const Project = Record({
   "id": ProjectId,
   "name": Text,
   "createdAt": Timestamp,
+  "createdBy": Text,
   "updatedAt": Timestamp,
   "assignees": Vec(Text)
 });
@@ -1316,7 +1318,8 @@ Service({
       Text,
       Text,
       Text,
-      Opt(Text)
+      Opt(Text),
+      Text
     ],
     [Bug],
     []
@@ -1373,7 +1376,8 @@ Service({
       Text,
       Text,
       Opt(Text),
-      Vec(CustomField)
+      Vec(CustomField),
+      Text
     ],
     [Opt(Bug)],
     []
@@ -1396,6 +1400,7 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "id": BugId2,
     "status": IDL2.Text,
     "title": IDL2.Text,
+    "assignedTo": IDL2.Text,
     "createdAt": Timestamp2,
     "createdBy": IDL2.Text,
     "description": IDL2.Text,
@@ -1410,6 +1415,7 @@ const idlFactory = ({ IDL: IDL2 }) => {
     "id": ProjectId2,
     "name": IDL2.Text,
     "createdAt": Timestamp2,
+    "createdBy": IDL2.Text,
     "updatedAt": Timestamp2,
     "assignees": IDL2.Vec(IDL2.Text)
   });
@@ -1455,7 +1461,8 @@ const idlFactory = ({ IDL: IDL2 }) => {
         IDL2.Text,
         IDL2.Text,
         IDL2.Text,
-        IDL2.Opt(IDL2.Text)
+        IDL2.Opt(IDL2.Text),
+        IDL2.Text
       ],
       [Bug2],
       []
@@ -1512,7 +1519,8 @@ const idlFactory = ({ IDL: IDL2 }) => {
         IDL2.Text,
         IDL2.Text,
         IDL2.Opt(IDL2.Text),
-        IDL2.Vec(CustomField2)
+        IDL2.Vec(CustomField2),
+        IDL2.Text
       ],
       [IDL2.Opt(Bug2)],
       []
@@ -1568,17 +1576,17 @@ class Backend {
       return result;
     }
   }
-  async createBug(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  async createBug(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {
     if (this.processError) {
       try {
-        const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6));
+        const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
         return from_candid_Bug_n2(this._uploadFile, this._downloadFile, result);
       } catch (e) {
         this.processError(e);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6));
+      const result = await this.actor.createBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
       return from_candid_Bug_n2(this._uploadFile, this._downloadFile, result);
     }
   }
@@ -1834,17 +1842,17 @@ class Backend {
       return result;
     }
   }
-  async updateBug(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7) {
+  async updateBug(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8) {
     if (this.processError) {
       try {
-        const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
+        const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7, arg8);
         return from_candid_opt_n7(this._uploadFile, this._downloadFile, result);
       } catch (e) {
         this.processError(e);
         throw new Error("unreachable");
       }
     } else {
-      const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7);
+      const result = await this.actor.updateBug(arg0, arg1, arg2, arg3, arg4, arg5, to_candid_opt_n1(this._uploadFile, this._downloadFile, arg6), arg7, arg8);
       return from_candid_opt_n7(this._uploadFile, this._downloadFile, result);
     }
   }
@@ -1902,6 +1910,7 @@ function from_candid_record_n3(_uploadFile, _downloadFile, value) {
     id: value.id,
     status: value.status,
     title: value.title,
+    assignedTo: value.assignedTo,
     createdAt: value.createdAt,
     createdBy: value.createdBy,
     description: value.description,
@@ -2045,7 +2054,8 @@ function useCreateBug() {
       args.status,
       args.priority,
       args.severity,
-      args.imageUrl
+      args.imageUrl,
+      args.assignedTo
     ),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["bugs"] })
   });
@@ -2062,7 +2072,8 @@ function useUpdateBug() {
       args.priority,
       args.severity,
       args.imageUrl,
-      args.customFields
+      args.customFields,
+      args.assignedTo
     ),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["bugs"] });
@@ -2107,6 +2118,14 @@ function useDashboardRecentActivity(projectId) {
   return useQuery({
     queryKey: ["dashboard-activity", projectId == null ? void 0 : projectId.toString()],
     queryFn: () => actor && projectId != null ? actor.getDashboardRecentActivity(projectId) : [],
+    enabled: !!actor && !isFetching && projectId != null
+  });
+}
+function useDashboardBugs(projectId) {
+  const { actor, isFetching } = useBackendActor();
+  return useQuery({
+    queryKey: ["dashboard-bugs", projectId == null ? void 0 : projectId.toString()],
+    queryFn: () => actor && projectId != null ? actor.listBugs(projectId) : [],
     enabled: !!actor && !isFetching && projectId != null
   });
 }
@@ -2158,21 +2177,22 @@ export {
   DropdownKey as D,
   useDashboardStatusCounts as a,
   useDashboardRecentActivity as b,
-  useDeleteProject as c,
-  useCreateProject as d,
-  useUpdateProject as e,
-  useSettings as f,
-  useCustomColumns as g,
-  useBugs as h,
-  useFilterBugs as i,
-  useSearchBugs as j,
-  useDeleteBug as k,
-  useCreateBug as l,
-  useUpdateBug as m,
-  useAddCustomColumn as n,
-  useRemoveCustomColumn as o,
-  useActivity as p,
-  useActivityByProject as q,
-  useSetDropdownValues as r,
+  useDashboardBugs as c,
+  useDeleteProject as d,
+  useCreateProject as e,
+  useUpdateProject as f,
+  useSettings as g,
+  useCustomColumns as h,
+  useUpdateBug as i,
+  useBugs as j,
+  useFilterBugs as k,
+  useSearchBugs as l,
+  useDeleteBug as m,
+  useCreateBug as n,
+  useAddCustomColumn as o,
+  useRemoveCustomColumn as p,
+  useActivity as q,
+  useActivityByProject as r,
+  useSetDropdownValues as s,
   useProjects as u
 };

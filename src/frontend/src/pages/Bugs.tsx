@@ -47,6 +47,7 @@ import {
   Plus,
   Search,
   Trash2,
+  User,
   X,
 } from "lucide-react";
 import type React from "react";
@@ -189,6 +190,79 @@ function ImageThumb({ url }: { url?: string }) {
   );
 }
 
+/* ─── Inline Assignee Cell ────────────────────── */
+function InlineAssigneeCell({
+  bug,
+  onSave,
+}: {
+  bug: Bug;
+  onSave: (val: string) => Promise<void>;
+}) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(bug.assignedTo ?? "");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setValue(bug.assignedTo ?? "");
+  }, [bug.assignedTo]);
+
+  useEffect(() => {
+    if (editing) inputRef.current?.focus();
+  }, [editing]);
+
+  const commit = async () => {
+    setEditing(false);
+    if (value !== (bug.assignedTo ?? "")) {
+      await onSave(value);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") commit();
+    if (e.key === "Escape") {
+      setValue(bug.assignedTo ?? "");
+      setEditing(false);
+    }
+  };
+
+  if (editing) {
+    return (
+      <input
+        ref={inputRef}
+        data-ocid="bug-assignee-inline-input"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={commit}
+        onKeyDown={handleKeyDown}
+        placeholder="Assign to…"
+        className={cn(
+          "w-full min-w-[100px] rounded border bg-muted/60 px-2 py-0.5 text-xs font-mono text-foreground",
+          "border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/50",
+          "transition-all placeholder:text-muted-foreground/40",
+        )}
+      />
+    );
+  }
+
+  return (
+    <NinjaTooltip content="Click to assign" side="top">
+      <button
+        type="button"
+        data-ocid="bug-assignee-cell"
+        onClick={() => setEditing(true)}
+        className={cn(
+          "flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-mono transition-all",
+          "hover:bg-accent/10 hover:text-accent border border-transparent hover:border-accent/30",
+          value ? "text-foreground/80" : "text-muted-foreground/40 italic",
+        )}
+      >
+        <User className="h-3 w-3 shrink-0 opacity-60" />
+        <span className="truncate max-w-[100px]">{value || "Unassigned"}</span>
+      </button>
+    </NinjaTooltip>
+  );
+}
+
 /* ─── Bug Table Row ───────────────────────────── */
 function BugRow({
   bug,
@@ -197,6 +271,7 @@ function BugRow({
   isDeleting,
   onEdit,
   onDelete,
+  onSaveAssignee,
 }: {
   bug: Bug;
   projectName: string;
@@ -204,6 +279,7 @@ function BugRow({
   isDeleting: boolean;
   onEdit: () => void;
   onDelete: () => void;
+  onSaveAssignee: (val: string) => Promise<void>;
 }) {
   return (
     <tr
@@ -216,14 +292,21 @@ function BugRow({
       <td className="px-4 py-3 font-mono text-xs text-muted-foreground whitespace-nowrap">
         #{bug.id.toString()}
       </td>
-      <td className="px-4 py-3">
+      <td className="px-4 py-3 max-w-[240px]">
         <NinjaTooltip
           content={bug.description || "No description"}
           side="right"
         >
-          <span className="font-body text-foreground truncate max-w-[220px] inline-block">
-            {bug.title}
-          </span>
+          <div className="space-y-0.5">
+            <span className="font-body text-foreground truncate max-w-[220px] inline-block">
+              {bug.title}
+            </span>
+            {bug.description && (
+              <p className="text-[11px] text-muted-foreground/60 font-mono line-clamp-1 max-w-[220px]">
+                {bug.description}
+              </p>
+            )}
+          </div>
         </NinjaTooltip>
       </td>
       <td className="px-4 py-3">
@@ -260,6 +343,10 @@ function BugRow({
       </td>
       <td className="px-4 py-3 text-xs text-muted-foreground font-mono whitespace-nowrap truncate max-w-[140px]">
         {projectName}
+      </td>
+      {/* Assigned To — inline editable */}
+      <td className="px-4 py-3">
+        <InlineAssigneeCell bug={bug} onSave={onSaveAssignee} />
       </td>
       <td className="px-4 py-3">
         <ImageThumb url={bug.imageUrl} />
@@ -316,6 +403,7 @@ interface BugFormState {
   priority: string;
   severity: string;
   imageUrl: string;
+  assignedTo: string;
   customFields: CustomField[];
 }
 
@@ -342,12 +430,13 @@ function BugDialog({
     priority: editBug?.priority ?? settings?.priorityValues[0] ?? "",
     severity: editBug?.severity ?? settings?.severityValues[0] ?? "",
     imageUrl: editBug?.imageUrl ?? "",
+    assignedTo: editBug?.assignedTo ?? "",
     customFields: editBug?.customFields ?? [],
   });
 
   const [form, setForm] = useState<BugFormState>(initForm);
 
-  // Reset when opening — intentionally omits initForm (closure over props)
+  // Reset when opening
   // biome-ignore lint/correctness/useExhaustiveDependencies: initForm is a stable factory that should only re-run on open
   useEffect(() => {
     if (open) setForm(initForm());
@@ -407,6 +496,7 @@ function BugDialog({
           severity: form.severity,
           imageUrl: form.imageUrl || null,
           customFields: form.customFields,
+          assignedTo: form.assignedTo,
         });
         toast.success("Bug updated");
       } else {
@@ -418,6 +508,7 @@ function BugDialog({
           priority: form.priority,
           severity: form.severity,
           imageUrl: form.imageUrl || null,
+          assignedTo: form.assignedTo,
         });
         toast.success("Bug filed");
       }
@@ -551,6 +642,21 @@ function BugDialog({
                 ))}
               </select>
             </div>
+          </div>
+
+          {/* Assigned To */}
+          <div className="space-y-1.5">
+            <Label className="text-muted-foreground text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <User className="h-3 w-3" />
+              Assigned To
+            </Label>
+            <Input
+              data-ocid="bug-assignee-input"
+              value={form.assignedTo}
+              onChange={(e) => setField("assignedTo")(e.target.value)}
+              placeholder="e.g. Alice"
+              className="bg-muted/50 border-border/60 focus:border-accent"
+            />
           </div>
 
           {/* Image upload */}
@@ -777,6 +883,7 @@ export default function Bugs() {
   const { data: settings } = useSettings();
   const { data: projects = [] } = useProjects();
   const { data: customCols = [] } = useCustomColumns();
+  const updateMutation = useUpdateBug();
 
   /* Search state with URL persistence */
   const [searchQ, setSearchQ] = useState(() => {
@@ -869,6 +976,30 @@ export default function Bugs() {
     }
   };
 
+  /* Inline assignee save — preserves all other fields */
+  const handleSaveAssignee = useCallback(
+    async (bug: Bug, assignedTo: string) => {
+      try {
+        await updateMutation.mutateAsync({
+          id: bug.id,
+          title: bug.title,
+          description: bug.description,
+          status: bug.status,
+          priority: bug.priority,
+          severity: bug.severity,
+          imageUrl: bug.imageUrl ?? null,
+          customFields: bug.customFields,
+          assignedTo,
+        });
+        toast.success("Assignee updated");
+      } catch (err) {
+        console.error(err);
+        toast.error(`Failed to update assignee: ${getErrorMessage(err)}`);
+      }
+    },
+    [updateMutation],
+  );
+
   const resetFilters = useCallback(() => {
     setProjectFilter("");
     setStatusFilter("");
@@ -880,7 +1011,8 @@ export default function Bugs() {
   const projectName = (id: ProjectId) =>
     projects.find((p) => p.id === id)?.name ?? `#${id}`;
 
-  const colCount = 8 + customCols.length;
+  // +1 for Assigned To column
+  const colCount = 9 + customCols.length;
 
   return (
     <div className="p-6 space-y-5">
@@ -1061,6 +1193,7 @@ export default function Bugs() {
                   "Priority",
                   "Severity",
                   "Project",
+                  "Assigned To",
                   "Image",
                 ].map((h) => (
                   <th
@@ -1135,6 +1268,7 @@ export default function Bugs() {
                     isDeleting={deletingId === bug.id}
                     onEdit={() => openEdit(bug)}
                     onDelete={() => handleDelete(bug)}
+                    onSaveAssignee={(val) => handleSaveAssignee(bug, val)}
                   />
                 ))
               )}

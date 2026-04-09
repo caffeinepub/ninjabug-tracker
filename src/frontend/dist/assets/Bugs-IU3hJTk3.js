@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, e as ReactDOM, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, B as Bug, S as Skeleton, u as ue } from "./index-DLA8Vp5M.js";
-import { X, B as Button, L as Label, I as Input } from "./label-Dzn6Q0GI.js";
-import { B as Badge } from "./badge-DzPyPyVM.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-B69hbT3P.js";
-import { f as useSettings, u as useProjects, g as useCustomColumns, h as useBugs, i as useFilterBugs, j as useSearchBugs, k as useDeleteBug, l as useCreateBug, m as useUpdateBug, n as useAddCustomColumn, o as useRemoveCustomColumn } from "./useBackend--DDtntSG.js";
-import { P as Plus } from "./plus-CmpxkKbZ.js";
+import { c as createLucideIcon, r as reactExports, e as ReactDOM, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, u as ue, B as Bug, S as Skeleton } from "./index-CyvuzFj7.js";
+import { X, B as Button, L as Label, I as Input } from "./label-D0Pz7Sb6.js";
+import { B as Badge } from "./badge-DRktKGsj.js";
+import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, U as User, d as DialogFooter } from "./dialog-BVMLOhJD.js";
+import { g as useSettings, u as useProjects, h as useCustomColumns, i as useUpdateBug, j as useBugs, k as useFilterBugs, l as useSearchBugs, m as useDeleteBug, n as useCreateBug, o as useAddCustomColumn, p as useRemoveCustomColumn } from "./useBackend-dV5OuPrx.js";
+import { P as Plus } from "./plus-Z6dFoYnh.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -389,13 +389,78 @@ function ImageThumb({ url }) {
     ] })
   ] });
 }
+function InlineAssigneeCell({
+  bug,
+  onSave
+}) {
+  const [editing, setEditing] = reactExports.useState(false);
+  const [value, setValue] = reactExports.useState(bug.assignedTo ?? "");
+  const inputRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    setValue(bug.assignedTo ?? "");
+  }, [bug.assignedTo]);
+  reactExports.useEffect(() => {
+    var _a;
+    if (editing) (_a = inputRef.current) == null ? void 0 : _a.focus();
+  }, [editing]);
+  const commit = async () => {
+    setEditing(false);
+    if (value !== (bug.assignedTo ?? "")) {
+      await onSave(value);
+    }
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") commit();
+    if (e.key === "Escape") {
+      setValue(bug.assignedTo ?? "");
+      setEditing(false);
+    }
+  };
+  if (editing) {
+    return /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "input",
+      {
+        ref: inputRef,
+        "data-ocid": "bug-assignee-inline-input",
+        value,
+        onChange: (e) => setValue(e.target.value),
+        onBlur: commit,
+        onKeyDown: handleKeyDown,
+        placeholder: "Assign to…",
+        className: cn(
+          "w-full min-w-[100px] rounded border bg-muted/60 px-2 py-0.5 text-xs font-mono text-foreground",
+          "border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/50",
+          "transition-all placeholder:text-muted-foreground/40"
+        )
+      }
+    );
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(NinjaTooltip, { content: "Click to assign", side: "top", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "button",
+    {
+      type: "button",
+      "data-ocid": "bug-assignee-cell",
+      onClick: () => setEditing(true),
+      className: cn(
+        "flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-mono transition-all",
+        "hover:bg-accent/10 hover:text-accent border border-transparent hover:border-accent/30",
+        value ? "text-foreground/80" : "text-muted-foreground/40 italic"
+      ),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-3 w-3 shrink-0 opacity-60" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate max-w-[100px]", children: value || "Unassigned" })
+      ]
+    }
+  ) });
+}
 function BugRow({
   bug,
   projectName,
   customCols,
   isDeleting,
   onEdit,
-  onDelete
+  onDelete,
+  onSaveAssignee
 }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "tr",
@@ -410,12 +475,15 @@ function BugRow({
           "#",
           bug.id.toString()
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 max-w-[240px]", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
           NinjaTooltip,
           {
             content: bug.description || "No description",
             side: "right",
-            children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-body text-foreground truncate max-w-[220px] inline-block", children: bug.title })
+            children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-0.5", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-body text-foreground truncate max-w-[220px] inline-block", children: bug.title }),
+              bug.description && /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[11px] text-muted-foreground/60 font-mono line-clamp-1 max-w-[220px]", children: bug.description })
+            ] })
           }
         ) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -451,6 +519,7 @@ function BugRow({
           }
         ) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3 text-xs text-muted-foreground font-mono whitespace-nowrap truncate max-w-[140px]", children: projectName }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(InlineAssigneeCell, { bug, onSave: onSaveAssignee }) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ImageThumb, { url: bug.imageUrl }) }),
         customCols.map((col) => {
           const field = bug.customFields.find((f) => f.columnName === col.name);
@@ -509,6 +578,7 @@ function BugDialog({
     priority: (editBug == null ? void 0 : editBug.priority) ?? (settings == null ? void 0 : settings.priorityValues[0]) ?? "",
     severity: (editBug == null ? void 0 : editBug.severity) ?? (settings == null ? void 0 : settings.severityValues[0]) ?? "",
     imageUrl: (editBug == null ? void 0 : editBug.imageUrl) ?? "",
+    assignedTo: (editBug == null ? void 0 : editBug.assignedTo) ?? "",
     customFields: (editBug == null ? void 0 : editBug.customFields) ?? []
   });
   const [form, setForm] = reactExports.useState(initForm);
@@ -564,7 +634,8 @@ function BugDialog({
           priority: form.priority,
           severity: form.severity,
           imageUrl: form.imageUrl || null,
-          customFields: form.customFields
+          customFields: form.customFields,
+          assignedTo: form.assignedTo
         });
         ue.success("Bug updated");
       } else {
@@ -575,7 +646,8 @@ function BugDialog({
           status: form.status,
           priority: form.priority,
           severity: form.severity,
-          imageUrl: form.imageUrl || null
+          imageUrl: form.imageUrl || null,
+          assignedTo: form.assignedTo
         });
         ue.success("Bug filed");
       }
@@ -683,6 +755,22 @@ function BugDialog({
             }
           )
         ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs(Label, { className: "text-muted-foreground text-xs uppercase tracking-wider flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-3 w-3" }),
+          "Assigned To"
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          Input,
+          {
+            "data-ocid": "bug-assignee-input",
+            value: form.assignedTo,
+            onChange: (e) => setField("assignedTo")(e.target.value),
+            placeholder: "e.g. Alice",
+            className: "bg-muted/50 border-border/60 focus:border-accent"
+          }
+        )
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { className: "text-muted-foreground text-xs uppercase tracking-wider", children: "Screenshot / Image" }),
@@ -900,6 +988,7 @@ function Bugs() {
   const { data: settings } = useSettings();
   const { data: projects = [] } = useProjects();
   const { data: customCols = [] } = useCustomColumns();
+  const updateMutation = useUpdateBug();
   const [searchQ, setSearchQ] = reactExports.useState(() => {
     const url = new URL(window.location.href);
     return url.searchParams.get("q") ?? "";
@@ -970,6 +1059,28 @@ function Bugs() {
       setDeletingId(null);
     }
   };
+  const handleSaveAssignee = reactExports.useCallback(
+    async (bug, assignedTo) => {
+      try {
+        await updateMutation.mutateAsync({
+          id: bug.id,
+          title: bug.title,
+          description: bug.description,
+          status: bug.status,
+          priority: bug.priority,
+          severity: bug.severity,
+          imageUrl: bug.imageUrl ?? null,
+          customFields: bug.customFields,
+          assignedTo
+        });
+        ue.success("Assignee updated");
+      } catch (err) {
+        console.error(err);
+        ue.error(`Failed to update assignee: ${getErrorMessage(err)}`);
+      }
+    },
+    [updateMutation]
+  );
   const resetFilters = reactExports.useCallback(() => {
     setProjectFilter("");
     setStatusFilter("");
@@ -981,7 +1092,7 @@ function Bugs() {
     var _a;
     return ((_a = projects.find((p) => p.id === id)) == null ? void 0 : _a.name) ?? `#${id}`;
   };
-  const colCount = 8 + customCols.length;
+  const colCount = 9 + customCols.length;
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 space-y-5", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-4 flex-wrap", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
@@ -1164,6 +1275,7 @@ function Bugs() {
           "Priority",
           "Severity",
           "Project",
+          "Assigned To",
           "Image"
         ].map((h) => /* @__PURE__ */ jsxRuntimeExports.jsx(
           "th",
@@ -1216,7 +1328,8 @@ function Bugs() {
           customCols,
           isDeleting: deletingId === bug.id,
           onEdit: () => openEdit(bug),
-          onDelete: () => handleDelete(bug)
+          onDelete: () => handleDelete(bug),
+          onSaveAssignee: (val) => handleSaveAssignee(bug, val)
         },
         bug.id.toString()
       )) })

@@ -29,6 +29,7 @@ export interface Bug {
   'id' : BugId,
   'status' : string,
   'title' : string,
+  'assignedTo' : string,
   'createdAt' : Timestamp,
   'createdBy' : string,
   'description' : string,
@@ -49,6 +50,7 @@ export interface Project {
   'id' : ProjectId,
   'name' : string,
   'createdAt' : Timestamp,
+  'createdBy' : string,
   'updatedAt' : Timestamp,
   'assignees' : Array<string>,
 }
@@ -64,7 +66,7 @@ export type Timestamp = bigint;
 export interface _SERVICE {
   'addCustomColumn' : ActorMethod<[string, string], undefined>,
   'createBug' : ActorMethod<
-    [ProjectId, string, string, string, string, string, [] | [string]],
+    [ProjectId, string, string, string, string, string, [] | [string], string],
     Bug
   >,
   'createProject' : ActorMethod<[string, Array<string>], Project>,
@@ -101,6 +103,7 @@ export interface _SERVICE {
       string,
       [] | [string],
       Array<CustomField>,
+      string,
     ],
     [] | [Bug]
   >,

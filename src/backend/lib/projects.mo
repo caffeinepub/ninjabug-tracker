@@ -17,13 +17,14 @@ module {
     state : State,
     name : Text,
     assignees : [Text],
-    _caller : Text,
+    caller : Text,
   ) : Types.Project {
     let now = Time.now();
     let project : Types.Project = {
       id = state.nextId;
       name;
       assignees;
+      createdBy = caller;
       createdAt = now;
       updatedAt = now;
     };
@@ -45,11 +46,13 @@ module {
     id : CommonTypes.ProjectId,
     name : Text,
     assignees : [Text],
+    createdBy : ?Text,
   ) : ?Types.Project {
     var updated : ?Types.Project = null;
     state.projects.mapInPlace(func(p) {
       if (p.id == id) {
-        let u = { p with name; assignees; updatedAt = Time.now() };
+        let newCreatedBy = switch (createdBy) { case (?cb) { cb }; case null { p.createdBy } };
+        let u = { p with name; assignees; createdBy = newCreatedBy; updatedAt = Time.now() };
         updated := ?u;
         u;
       } else { p };

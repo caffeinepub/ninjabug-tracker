@@ -24,6 +24,7 @@ module {
     severity : Text,
     imageUrl : ?Text,
     caller : Text,
+    assignedTo : Text,
   ) : Types.Bug {
     let now = Time.now();
     let bug : Types.Bug = {
@@ -39,6 +40,7 @@ module {
       createdAt = now;
       updatedAt = now;
       createdBy = caller;
+      assignedTo;
     };
     state.bugs.add(bug);
     state.nextId += 1;
@@ -112,6 +114,7 @@ module {
     severity : Text,
     imageUrl : ?Text,
     customFields : [Types.CustomField],
+    assignedTo : Text,
   ) : ?Types.Bug {
     var updated : ?Types.Bug = null;
     state.bugs.mapInPlace(func(b) {
@@ -125,6 +128,7 @@ module {
           severity;
           imageUrl;
           customFields;
+          assignedTo;
           updatedAt = Time.now();
         };
         updated := ?u;

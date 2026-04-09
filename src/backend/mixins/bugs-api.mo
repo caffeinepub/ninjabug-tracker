@@ -17,6 +17,7 @@ mixin (
     priority : Text,
     severity : Text,
     imageUrl : ?Text,
+    assignedTo : Text,
   ) : async BugTypes.Bug {
     let bug = BugLib.createBug(
       bugState,
@@ -28,6 +29,7 @@ mixin (
       severity,
       imageUrl,
       caller.toText(),
+      assignedTo,
     );
     ignore ActivityLib.logEntry(
       activityState,
@@ -39,6 +41,18 @@ mixin (
       ?(title),
       caller.toText(),
     );
+    if (assignedTo != "") {
+      ignore ActivityLib.logEntry(
+        activityState,
+        projectId,
+        ?(bug.id),
+        #Updated,
+        ?("assignedTo"),
+        null,
+        ?(assignedTo),
+        caller.toText(),
+      );
+    };
     bug;
   };
 
@@ -80,6 +94,7 @@ mixin (
     severity : Text,
     imageUrl : ?Text,
     customFields : [BugTypes.CustomField],
+    assignedTo : Text,
   ) : async ?BugTypes.Bug {
     // Capture old values for activity log
     let oldBug = BugLib.getBug(bugState, id);
@@ -93,6 +108,7 @@ mixin (
       severity,
       imageUrl,
       customFields,
+      assignedTo,
     );
     switch (result) {
       case (?b) {
@@ -119,6 +135,20 @@ mixin (
             ?("bug"),
             null,
             ?(title),
+            caller.toText(),
+          );
+        };
+        // Log assignee change if applicable
+        let oldAssignee = switch (oldBug) { case (?ob) { ob.assignedTo }; case null { "" } };
+        if (oldAssignee != assignedTo) {
+          ignore ActivityLib.logEntry(
+            activityState,
+            projectId,
+            ?(id),
+            #Updated,
+            ?("assignedTo"),
+            ?(oldAssignee),
+            ?(assignedTo),
             caller.toText(),
           );
         };

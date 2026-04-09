@@ -1,9 +1,9 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-DLA8Vp5M.js";
-import { B as Button, L as Label, I as Input } from "./label-Dzn6Q0GI.js";
-import { P as Pencil, T as Trash2, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-B69hbT3P.js";
-import { u as useProjects, c as useDeleteProject, d as useCreateProject, e as useUpdateProject } from "./useBackend--DDtntSG.js";
-import { P as Plus } from "./plus-CmpxkKbZ.js";
-import { Z as Zap } from "./zap-BGoJaPcE.js";
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, N as NinjaTooltip, d as cn, S as Skeleton, u as ue } from "./index-CyvuzFj7.js";
+import { B as Button, L as Label, I as Input } from "./label-D0Pz7Sb6.js";
+import { P as Pencil, T as Trash2, U as User, D as Dialog, a as DialogContent, b as DialogHeader, c as DialogTitle, d as DialogFooter } from "./dialog-BVMLOhJD.js";
+import { u as useProjects, d as useDeleteProject, e as useCreateProject, f as useUpdateProject } from "./useBackend-dV5OuPrx.js";
+import { P as Plus } from "./plus-Z6dFoYnh.js";
+import { Z as Zap } from "./zap-DDMhYJjo.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -130,6 +130,14 @@ function ProjectCard({
           ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 pt-3 border-t border-border/50 flex items-center gap-2", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx(Users, { className: "h-3.5 w-3.5 text-muted-foreground/30 shrink-0" }),
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground/40 italic", children: "No assignees" })
+          ] }),
+          project.createdBy && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-2 flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-3.5 w-3.5 text-muted-foreground/40 shrink-0" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground/50 font-mono", children: [
+              "Created by",
+              " ",
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground/70", children: project.createdBy })
+            ] })
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute bottom-0 left-0 h-px w-0 group-hover:w-full bg-accent/50 transition-all duration-300" })
@@ -235,6 +243,13 @@ function ProjectDialog({
                   className: "bg-input border-border h-10 font-body placeholder:text-muted-foreground/40"
                 }
               )
+            ] }),
+            (editProject == null ? void 0 : editProject.createdBy) && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { className: "text-xs font-mono uppercase tracking-widest text-muted-foreground/50", children: "Created By" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-lg border border-border/40 bg-muted/30 px-3 h-10", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(User, { className: "h-3.5 w-3.5 text-muted-foreground/40 shrink-0" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm font-mono text-muted-foreground/70", children: editProject.createdBy })
+              ] })
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs(DialogFooter, { className: "pt-2 gap-2", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(

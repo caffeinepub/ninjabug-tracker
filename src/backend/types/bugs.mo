@@ -29,5 +29,6 @@ module {
     createdAt : Common.Timestamp;
     updatedAt : Common.Timestamp;
     createdBy : Text;
+    assignedTo : Text; // username assigned to this bug, empty string if unassigned
   };
 };

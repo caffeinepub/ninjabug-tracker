@@ -10,6 +10,7 @@ const sampleProjects: Project[] = [
     createdAt: now,
     updatedAt: now,
     assignees: ["shadow_dev", "code_ninja"],
+    createdBy: "shadow_dev",
   },
   {
     id: BigInt(2),
@@ -17,6 +18,7 @@ const sampleProjects: Project[] = [
     createdAt: now,
     updatedAt: now,
     assignees: ["blade_designer"],
+    createdBy: "blade_designer",
   },
 ];
 
@@ -30,6 +32,7 @@ const sampleBugs: Bug[] = [
     priority: "High",
     severity: "Critical",
     createdBy: "shadow_dev",
+    assignedTo: "code_ninja",
     createdAt: now,
     updatedAt: now,
     customFields: [],
@@ -43,6 +46,7 @@ const sampleBugs: Bug[] = [
     priority: "Medium",
     severity: "Major",
     createdBy: "code_ninja",
+    assignedTo: "shadow_dev",
     createdAt: now,
     updatedAt: now,
     customFields: [],
@@ -56,6 +60,7 @@ const sampleBugs: Bug[] = [
     priority: "Low",
     severity: "Minor",
     createdBy: "blade_designer",
+    assignedTo: "",
     createdAt: now,
     updatedAt: now,
     customFields: [],
@@ -113,6 +118,7 @@ export const mockBackend: backendInterface = {
     assignees,
     createdAt: now,
     updatedAt: now,
+    createdBy: "current_user",
   }),
   getProject: async (id) => sampleProjects.find((p) => p.id === id) ?? null,
   updateProject: async (id, name, assignees) => {
@@ -122,7 +128,7 @@ export const mockBackend: backendInterface = {
   deleteProject: async () => true,
 
   listBugs: async () => sampleBugs,
-  createBug: async (projectId, title, description, status, priority, severity, imageUrl) => ({
+  createBug: async (projectId, title, description, status, priority, severity, imageUrl, assignedTo) => ({
     id: BigInt(Date.now()),
     projectId,
     title,
@@ -132,14 +138,15 @@ export const mockBackend: backendInterface = {
     severity,
     imageUrl: imageUrl ?? undefined,
     createdBy: "current_user",
+    assignedTo: assignedTo ?? "",
     createdAt: now,
     updatedAt: now,
     customFields: [],
   }),
   getBug: async (id) => sampleBugs.find((b) => b.id === id) ?? null,
-  updateBug: async (id, title, description, status, priority, severity, imageUrl, customFields) => {
+  updateBug: async (id, title, description, status, priority, severity, imageUrl, customFields, assignedTo) => {
     const b = sampleBugs.find((b) => b.id === id);
-    return b ? { ...b, title, description, status, priority, severity, imageUrl: imageUrl ?? undefined, customFields, updatedAt: now } : null;
+    return b ? { ...b, title, description, status, priority, severity, imageUrl: imageUrl ?? undefined, customFields, assignedTo: assignedTo ?? "", updatedAt: now } : null;
   },
   deleteBug: async () => true,
   filterBugs: async (projectId, status, priority, severity) =>

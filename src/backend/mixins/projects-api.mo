@@ -40,7 +40,7 @@ mixin (
     name : Text,
     assignees : [Text],
   ) : async ?ProjectTypes.Project {
-    let result = ProjectLib.updateProject(projectState, id, name, assignees);
+    let result = ProjectLib.updateProject(projectState, id, name, assignees, null);
     switch (result) {
       case (?p) {
         ignore ActivityLib.logEntry(
