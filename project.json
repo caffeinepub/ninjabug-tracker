@@ -1,0 +1,26 @@
+{
+  "overview": "A full-stack bug tracking tool with 4 modules — Projects, Bugs, Activity, and Dashboard — wrapped in a dark green ninja-themed UI with animated backgrounds, star-shaped filters, and high-contrast ninja tooltips.",
+  "features": [
+    "Project management with team assignment",
+    "Bug tracking with custom columns, image uploads, and ID search",
+    "Star-shaped filter panel for advanced bug filtering",
+    "Activity log tracking all changes with timestamps",
+    "Dashboard with status pivot table and animated pie chart",
+    "Dark green animated GIF background with ninja aesthetic",
+    "Animated button pop effects on hover",
+    "White icon-only sidebar",
+    "Ninja-themed high-contrast tooltips",
+    "Configurable status/priority/severity dropdowns",
+    "Persistent backend storage for all data"
+  ],
+  "category": "productivity",
+  "tags": [
+    "bug-tracking",
+    "project-management",
+    "ninja",
+    "dark-theme",
+    "productivity",
+    "full-stack"
+  ],
+  "last_updated": "2026-04-09T09:48:23.844Z"
+}

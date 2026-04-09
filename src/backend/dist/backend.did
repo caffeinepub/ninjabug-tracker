@@ -1,0 +1,107 @@
+type Timestamp = int;
+type StatusCount = 
+ record {
+   count: nat;
+   status: text;
+ };
+type Settings = 
+ record {
+   customColumns: vec record {
+                        dataType: text;
+                        name: text;
+                      };
+   priorityValues: vec text;
+   severityValues: vec text;
+   statusValues: vec text;
+ };
+type ProjectId = nat;
+type Project = 
+ record {
+   assignees: vec text;
+   createdAt: Timestamp;
+   id: ProjectId;
+   name: text;
+   updatedAt: Timestamp;
+ };
+type DropdownKey = 
+ variant {
+   Priority;
+   Severity;
+   Status;
+ };
+type CustomField = 
+ record {
+   columnName: text;
+   value: text;
+ };
+type ColumnDef = 
+ record {
+   dataType: text;
+   name: text;
+ };
+type BugId = nat;
+type Bug = 
+ record {
+   createdAt: Timestamp;
+   createdBy: text;
+   customFields: vec CustomField;
+   description: text;
+   id: BugId;
+   imageUrl: opt text;
+   priority: text;
+   projectId: ProjectId;
+   severity: text;
+   status: text;
+   title: text;
+   updatedAt: Timestamp;
+ };
+type ActivityId = nat;
+type ActivityEntry = 
+ record {
+   actionType: ActionType;
+   bugId: opt BugId;
+   changedBy: text;
+   fieldName: opt text;
+   id: ActivityId;
+   newValue: opt text;
+   oldValue: opt text;
+   projectId: ProjectId;
+   timestamp: Timestamp;
+ };
+type ActionType = 
+ variant {
+   Created;
+   Deleted;
+   Updated;
+ };
+service : {
+  addCustomColumn: (name: text, dataType: text) -> ();
+  createBug: (projectId: ProjectId, title: text, description: text, status:
+   text, priority: text, severity: text, imageUrl: opt text) -> (Bug);
+  createProject: (name: text, assignees: vec text) -> (Project);
+  deleteBug: (id: BugId) -> (bool);
+  deleteProject: (id: ProjectId) -> (bool);
+  filterBugs: (projectId: opt ProjectId, status: opt text, priority:
+   opt text, severity: opt text) -> (vec Bug) query;
+  getBug: (id: BugId) -> (opt Bug) query;
+  getDashboardRecentActivity: (projectId: ProjectId) ->
+   (vec ActivityEntry) query;
+  getDashboardStatusCounts: (projectId: ProjectId) -> (vec StatusCount) query;
+  getProject: (id: ProjectId) -> (opt Project) query;
+  getSettings: () -> (Settings) query;
+  listActivity: () -> (vec ActivityEntry) query;
+  listActivityByProject: (projectId: ProjectId) -> (vec ActivityEntry) query;
+  listActivityByProjectAndDateRange: (projectId: ProjectId, fromTs:
+   Timestamp, toTs: Timestamp) -> (vec ActivityEntry) query;
+  listBugs: (projectId: opt ProjectId) -> (vec Bug) query;
+  listCustomColumns: () -> (vec ColumnDef) query;
+  listProjects: () -> (vec Project) query;
+  removeCustomColumn: (name: text) -> ();
+  searchBugs: (term: text) -> (vec Bug) query;
+  setDropdownValues: (key: DropdownKey, values: vec text) -> ();
+  updateBug: (id: BugId, title: text, description: text, status: text,
+   priority: text, severity: text, imageUrl: opt text, customFields:
+   vec CustomField) -> (opt Bug);
+  updateProject: (id: ProjectId, name: text, assignees: vec text) ->
+   (opt Project);
+}

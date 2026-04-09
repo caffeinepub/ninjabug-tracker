@@ -1,0 +1,71 @@
+// Version: 1.0.0
+type ActionType__3577242 = {#Created; #Deleted; #Updated};
+type ActivityEntry__497453047 =
+  {
+    actionType : ActionType__3577242;
+    bugId : ?BugId__221389738;
+    changedBy : Text;
+    fieldName : ?Text;
+    id : ActivityId__633747817;
+    newValue : ?Text;
+    oldValue : ?Text;
+    projectId : ProjectId__478417951;
+    timestamp : Timestamp__301639476
+  };
+type ActivityId__326478791 = Nat;
+type ActivityId__633747817 = ActivityId__326478791;
+type BugId__221389738 = Nat;
+type BugId__368123691 = BugId__221389738;
+type Bug__929640461 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Text;
+    customFields : [CustomField__1064621352];
+    description : Text;
+    id : BugId__368123691;
+    imageUrl : ?Text;
+    priority : Text;
+    projectId : ProjectId__288662799;
+    severity : Text;
+    status : Text;
+    title : Text;
+    updatedAt : Timestamp__301639476
+  };
+type CustomField__1064621352 = {columnName : Text; value : Text};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ProjectId__288662799 = ProjectId__478417951;
+type ProjectId__478417951 = Nat;
+type ProjectId__661817938 = ProjectId__478417951;
+type Project__614212307 =
+  {
+    assignees : [Text];
+    createdAt : Timestamp__301639476;
+    id : ProjectId__661817938;
+    name : Text;
+    updatedAt : Timestamp__301639476
+  };
+type Settings__831483091 =
+  {
+    customColumns : [{dataType : Text; name : Text}];
+    priorityValues : [Text];
+    severityValues : [Text];
+    statusValues : [Text]
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable activityState :
+    {entries : List__415060402<ActivityEntry__497453047>; var nextId : Nat};
+  stable bugState :
+    {bugs : List__415060402<Bug__929640461>; var nextId : Nat};
+  stable projectState :
+    {var nextId : Nat; projects : List__415060402<Project__614212307>};
+  stable settingsState : {var settings : Settings__831483091}
+};

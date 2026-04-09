@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Orbitron", "Rajdhani", sans-serif;
+    --font-body: "Exo 2", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.5rem;
+
+    /* Dark grey-charcoal base + electric yellow accent */
+    --background: 0.13 0.005 260;
+    --foreground: 0.94 0.005 260;
+    --card: 0.17 0.008 260;
+    --card-foreground: 0.94 0.005 260;
+    --popover: 0.2 0.01 260;
+    --popover-foreground: 0.94 0.005 260;
+
+    --primary: 0.82 0.18 85;
+    --primary-foreground: 0.1 0 0;
+
+    --secondary: 0.24 0.01 260;
+    --secondary-foreground: 0.88 0.005 260;
+    --muted: 0.22 0.008 260;
+    --muted-foreground: 0.58 0.005 260;
+
+    --accent: 0.84 0.22 90;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.58 0.26 30;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.01 260;
+    --input: 0.22 0.01 260;
+    --ring: 0.84 0.22 90;
+
+    --chart-1: 0.84 0.22 90;
+    --chart-2: 0.72 0.16 130;
+    --chart-3: 0.55 0.18 200;
+    --chart-4: 0.65 0.14 50;
+    --chart-5: 0.45 0.12 280;
+
+    --sidebar: 0.15 0.008 260;
+    --sidebar-foreground: 0.94 0.005 260;
+    --sidebar-primary: 0.84 0.22 90;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.88 0.005 260;
+    --sidebar-border: 0.26 0.01 260;
+    --sidebar-ring: 0.84 0.22 90;
+  }
+
+  .dark {
+    --background: 0.13 0.005 260;
+    --foreground: 0.94 0.005 260;
+    --card: 0.17 0.008 260;
+    --card-foreground: 0.94 0.005 260;
+    --popover: 0.2 0.01 260;
+    --popover-foreground: 0.94 0.005 260;
+    --primary: 0.82 0.18 85;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.24 0.01 260;
+    --secondary-foreground: 0.88 0.005 260;
+    --muted: 0.22 0.008 260;
+    --muted-foreground: 0.58 0.005 260;
+    --accent: 0.84 0.22 90;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.58 0.26 30;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.28 0.01 260;
+    --input: 0.22 0.01 260;
+    --ring: 0.84 0.22 90;
+    --chart-1: 0.84 0.22 90;
+    --chart-2: 0.72 0.16 130;
+    --chart-3: 0.55 0.18 200;
+    --chart-4: 0.65 0.14 50;
+    --chart-5: 0.45 0.12 280;
+    --sidebar: 0.15 0.008 260;
+    --sidebar-foreground: 0.94 0.005 260;
+    --sidebar-primary: 0.84 0.22 90;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.22 0.01 260;
+    --sidebar-accent-foreground: 0.88 0.005 260;
+    --sidebar-border: 0.26 0.01 260;
+    --sidebar-ring: 0.84 0.22 90;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    letter-spacing: 0.01em;
+  }
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Focus ring matching design */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background;
+  }
+
+  /* Input yellow focus outline — strong, visible, matching theme */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+    box-shadow: 0 0 0 2px oklch(var(--accent) / 0.9), 0 0 12px
+      oklch(var(--accent) / 0.25) !important;
+    border-color: oklch(var(--accent)) !important;
+  }
+
+  /* Ninja pop animation */
+  .animate-ninja-pop {
+    animation: ninja-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes ninja-pop {
+    0% {
+      transform: scale(0.8) rotate(-4deg);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(1.08) rotate(1deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  /* Ninja scroll tooltip style */
+  .tooltip-ninja {
+    @apply rounded-sm shadow-lg;
+    background: oklch(0.1 0.005 260);
+    border: 1px solid oklch(var(--accent) / 0.5);
+    color: oklch(var(--accent));
+  }
+
+  /* Star-shaped filter panel */
+  .filter-star {
+    clip-path: polygon(
+      50% 0%,
+      61% 35%,
+      98% 35%,
+      68% 57%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 57%,
+      2% 35%,
+      39% 35%
+    );
+  }
+
+  /* Sidebar icon hover glow */
+  .sidebar-icon-hover:hover {
+    @apply text-accent drop-shadow-lg transition-smooth;
+  }
+
+  /* Yellow glow dot splash animation */
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      opacity: 0.12;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(1.4);
+    }
+  }
+
+  .dot-splash {
+    animation: dot-pulse 4s ease-in-out infinite;
+  }
+
+  /* Subtle shadow */
+  .shadow-subtle {
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.4), 0 1px 2px oklch(0 0 0 / 0.3);
+  }
+
+  /* Yellow accent glow */
+  .glow-accent {
+    box-shadow: 0 0 16px oklch(var(--accent) / 0.35), 0 0 4px
+      oklch(var(--accent) / 0.2);
+  }
+
+  /* Button pop scale */
+  .btn-pop {
+    @apply transition-all duration-150 active:scale-95;
+  }
+  .btn-pop:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 20px oklch(var(--accent) / 0.3);
+  }
+
+  /* Card yellow border on hover */
+  .card-ninja {
+    @apply rounded-xl border border-border bg-card transition-all duration-200;
+  }
+  .card-ninja:hover {
+    border-color: oklch(var(--accent) / 0.6);
+    box-shadow: 0 0 0 1px oklch(var(--accent) / 0.2), 0 4px 24px
+      oklch(0 0 0 / 0.4);
+  }
+
+  /* Rajdhani for headings */
+  .font-heading {
+    font-family: "Rajdhani", "Orbitron", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
